@@ -1,0 +1,301 @@
+resume_id,job_id,suggested_relevance_label,explanation,demonstrated_skill_overlap,listed_only_skill_overlap,missing_required_skills
+resume_001,job_001,3,"Strong fit; demonstrates every required skill with production evidence.",Python;Django;SQL;REST;Git,Docker,AWS,pytest,
+resume_001,job_002,3,"Meets backend requirements with Django and PostgreSQL; lacks distributed-systems depth.",Python;Django;PostgreSQL;REST;pytest,Kubernetes,Kafka,
+resume_001,job_003,3,"REST design and PostgreSQL demonstrated; GraphQL not evidenced.",REST;Python;PostgreSQL;Docker;CI/CD,Kubernetes,GraphQL;Go;Terraform,
+resume_001,job_004,0,"No frontend evidence; resumes lists no React or Vue work.",,,HTML;CSS;JavaScript;React/Vue
+resume_001,job_005,1,"Backend-only profile; React and Node.js absent from evidence.",SQL;REST,Python,React;Node.js;TypeScript
+resume_001,job_006,0,"No React or TypeScript experience at all.",,,React;TypeScript;state management;Jest
+resume_001,job_007,1,"Python and SQL present but no pandas, modelling or statistics evidence.",Python;SQL,,pandas;scikit-learn;statistics
+resume_001,job_008,0,"No ML frameworks or model deployment evidence.",,,PyTorch/TensorFlow;model deployment
+resume_001,job_009,0,"No NLP, transformer or spaCy experience.",,,PyTorch;Hugging Face;NLP;spaCy
+resume_001,job_010,0,"No security operations or SIEM background.",,,SIEM;log analysis;security fundamentals
+resume_001,job_011,1,"Python code review is adjacent but no SAST/DAST or threat modelling.",Python,,SAST/DAST;threat modelling;OWASP
+resume_001,job_012,0,"No SOC, SIEM or incident response experience.",,,SOC operations;SIEM;incident response
+resume_001,job_013,2,"Docker and CI/CD demonstrated; cloud and Linux evidence is thin.",Docker;CI/CD;Git,AWS,prometheus;Kubernetes
+resume_001,job_014,0,"No Windows Server, VMware or networking administration.",,,Windows Server;VMware;networking
+resume_001,job_015,1,"Docker and CI/CD present; no Kubernetes, Terraform or Go evidence.",Docker;CI/CD,Kubernetes,Terraform;Go;AWS or GCP
+resume_002,job_001,1,"Java-only background; Python and its frameworks are entirely missing.",SQL;REST;Git,,Python;Django or Flask
+resume_002,job_002,2,"Java and Spring demonstrated with tests; only one year against a 3+ requirement.",Java;Spring;MySQL;REST;JUnit,Docker;AWS,Kafka;Kubernetes
+resume_002,job_003,1,"Java backend work is adjacent but the role requires Python or Node/TS.",REST;SQL,,Python or Node/TS;PostgreSQL;Docker;CI/CD
+resume_002,job_004,0,"No frontend development experience.",,,HTML;CSS;JavaScript;React/Vue
+resume_002,job_005,0,"No React, Node.js or TypeScript work; React is listed only.",,React,React;Node.js;TypeScript;SQL
+resume_002,job_006,0,"No React or TypeScript experience.",,,React;TypeScript;state management
+resume_002,job_007,0,"No data science, pandas or statistics experience.",,,Python;pandas;scikit-learn;statistics
+resume_002,job_008,0,"No ML frameworks or deployment experience.",,,PyTorch/TensorFlow;model deployment
+resume_002,job_009,0,"No NLP or transformer experience.",,,PyTorch;Hugging Face;NLP
+resume_002,job_010,0,"No security operations, SIEM or networking background.",,,SIEM;log analysis;security fundamentals
+resume_002,job_011,1,"Java experience is relevant to code review but no security practice is shown.",Java,,SAST/DAST;threat modelling;OWASP
+resume_002,job_012,0,"No SOC or incident response experience.",,,SOC operations;SIEM;incident response
+resume_002,job_013,1,"Minimal ops evidence; Docker appears only in the skills list.",,Docker,AWS/Azure/GCP;CI/CD;Bash or Python
+resume_002,job_014,0,"No systems administration experience.",,,Linux;Windows Server;VMware
+resume_002,job_015,0,"No Kubernetes, Terraform or cloud platform work.",,,Kubernetes;Terraform;AWS or GCP
+resume_003,job_001,3,"Recent graduate with Python, SQL, Flask and Git projects; fits the 0-2 year band.",Python;Flask;SQL;REST;Git,Docker;AWS,pytest;CI/CD
+resume_003,job_002,1,"Python present but no production backend experience against a 3+ year requirement.",Python;SQL,,Django;Docker;Kafka
+resume_003,job_003,1,"Some Flask API work but no platform, GraphQL or CI/CD depth.",Python;SQL,Docker,API design;GraphQL;CI/CD
+resume_003,job_004,1,"Minimal frontend work; no framework evidence in the resume.",,,HTML;CSS;React or Vue
+resume_003,job_005,1,"Python side only; React, Node.js and TypeScript are absent.",SQL,,React;Node.js;TypeScript
+resume_003,job_006,0,"No React or TypeScript experience.",,,React;TypeScript;state management
+resume_003,job_007,3,"Directly matches junior DS requirements with pandas, scikit-learn, SQL and statistics.",Python;pandas;scikit-learn;SQL;statistics,Tableau;AWS,pytest
+resume_003,job_008,2,"PyTorch and SQL demonstrated but no production deployment; below 3+ years.",Python;PyTorch;SQL,Docker,Kubernetes;MLflow;Spark
+resume_003,job_009,2,"NLP thesis with transformers and Hugging Face is relevant; professional NLP years are short.",Python;PyTorch;Hugging Face;NLP,spaCy;Docker,LLM fine-tuning;information retrieval
+resume_003,job_010,0,"No security, SIEM or networking evidence.",,,SIEM;log analysis;security fundamentals
+resume_003,job_011,0,"No application security experience.",,,SAST/DAST;threat modelling;secure code review
+resume_003,job_012,0,"No SOC or incident response experience.",,,SOC operations;SIEM;incident response
+resume_003,job_013,1,"Python scripting and Git present; cloud, Docker and CI/CD are unproven.",Python;Git;SQL,Docker;AWS,CI/CD;Kubernetes
+resume_003,job_014,0,"No systems administration experience.",,,Linux;Windows Server;VMware
+resume_003,job_015,1,"Docker listed only; no Kubernetes, Terraform or Go evidence.",Python,Docker,Kubernetes;Terraform;AWS or GCP;Go
+resume_004,job_001,0,"Frontend-only profile; no Python or backend services.",,,Python;Django or Flask;SQL
+resume_004,job_002,0,"No backend language or database experience.",,,Java or Python;Spring or Django;PostgreSQL
+resume_004,job_003,1,"TypeScript and API consumption are adjacent but no API design or backend ownership.",TypeScript;REST,Node.js;GraphQL,API design;PostgreSQL;Docker
+resume_004,job_004,3,"Strong junior frontend fit with React, HTML, CSS and two years of delivery.",HTML;CSS;JavaScript;React;Git,TypeScript,Jest;accessibility
+resume_004,job_005,2,"React and TypeScript demonstrated; Node.js is listed only and SQL is missing.",React;TypeScript;REST,Node.js,SQL;GraphQL;Docker
+resume_004,job_006,3,"Covers React, TypeScript, Redux and Jest with production evidence.",React;TypeScript;state management;Jest;HTML;CSS,GraphQL,Next.js;accessibility
+resume_004,job_007,0,"No data science or statistics background.",,,Python;pandas;scikit-learn;statistics
+resume_004,job_008,0,"No ML or deployment experience.",,,PyTorch/TensorFlow;model deployment
+resume_004,job_009,0,"No NLP or transformer experience.",,,PyTorch;Hugging Face;NLP
+resume_004,job_010,0,"No security operations experience.",,,SIEM;log analysis;security fundamentals
+resume_004,job_011,1,"Some JavaScript exposure but no security review practice.",,,SAST/DAST;threat modelling;secure code review
+resume_004,job_012,0,"No SOC or incident response experience.",,,SOC operations;SIEM;incident response
+resume_004,job_013,0,"No Linux, cloud or CI/CD evidence.",,,Linux;Docker;AWS/Azure/GCP;CI/CD
+resume_004,job_014,0,"No systems administration experience.",,,Linux;Windows Server;VMware
+resume_004,job_015,0,"No infrastructure or Kubernetes experience.",,,Kubernetes;Terraform;AWS or GCP
+resume_005,job_001,1,"Node/TypeScript backend only; Python is listed but not demonstrated.",SQL;REST;Git,Python,Python;Django or Flask
+resume_005,job_002,1,"No Java or Python backend services; the role requires one of them.",SQL;REST,Python,Java or Python;Spring or Django
+resume_005,job_003,3,"API design, Node/TypeScript, PostgreSQL, Docker and CI/CD all demonstrated.",REST;GraphQL;Node.js;PostgreSQL;Docker;CI/CD,Kubernetes;Terraform,Go;Kafka
+resume_005,job_004,2,"Far exceeds the junior bar on React and TypeScript; seniority mismatch only.",HTML;CSS;JavaScript;React;Git,TypeScript,Jest;accessibility
+resume_005,job_005,3,"Full-stack match on TypeScript, React, Node.js, SQL and REST.",TypeScript;React;Node.js;SQL;REST;Docker,GraphQL,AWS;Playwright
+resume_005,job_006,3,"React and TypeScript with state management and Jest/Playwright testing.",React;TypeScript;state management;Jest;HTML;CSS,GraphQL;Next.js,accessibility;performance
+resume_005,job_007,1,"SQL only; no pandas, scikit-learn or statistical modelling evidence.",SQL,,Python;pandas;scikit-learn;statistics
+resume_005,job_008,0,"No ML frameworks or model deployment.",,,PyTorch/TensorFlow;model deployment
+resume_005,job_009,0,"No NLP or transformer experience.",,,PyTorch;Hugging Face;NLP
+resume_005,job_010,0,"No security operations background.",,,SIEM;log analysis;security fundamentals
+resume_005,job_011,0,"No security review, SAST or threat modelling experience.",,,SAST/DAST;threat modelling;secure code review
+resume_005,job_012,0,"No SOC or incident response experience.",,,SOC operations;SIEM;incident response
+resume_005,job_013,2,"Docker, AWS, CI/CD and Git demonstrated; no dedicated ops role.",Docker;AWS;CI/CD;Git,Python,Kubernetes;Terraform;Prometheus
+resume_005,job_014,0,"No Windows Server, VMware or enterprise networking.",,,Windows Server;VMware;networking
+resume_005,job_015,1,"Docker and AWS present but no Kubernetes, Terraform or Go evidence.",Docker;AWS;CI/CD,Kubernetes;Terraform,Kubernetes;Terraform;Go
+resume_006,job_001,1,"Minimal Python scripting but no web framework or production backend work.",Python;Git,,Django or Flask;SQL;REST
+resume_006,job_002,0,"No professional backend development experience.",,,Java or Python;Spring or Django;PostgreSQL
+resume_006,job_003,0,"No API design or platform engineering experience.",,,API design;PostgreSQL;Docker;CI/CD
+resume_006,job_004,2,"React, JavaScript, HTML/CSS and Git from bootcamp projects; junior-appropriate.",HTML;CSS;JavaScript;React;Git,,TypeScript;Jest
+resume_006,job_005,1,"React and Express basics but no TypeScript, production SQL or scale.",React;Node.js;REST,TypeScript,TypeScript;SQL;Docker
+resume_006,job_006,1,"React present but TypeScript and state management are not demonstrated.",React;HTML;CSS,TypeScript,TypeScript;state management;Jest
+resume_006,job_007,0,"No data analysis or statistics experience.",,,Python;pandas;scikit-learn;statistics
+resume_006,job_008,0,"No ML experience.",,,PyTorch/TensorFlow;model deployment
+resume_006,job_009,0,"No NLP experience.",,,PyTorch;Hugging Face;NLP
+resume_006,job_010,0,"No security operations experience.",,,SIEM;log analysis;security fundamentals
+resume_006,job_011,0,"No security engineering experience.",,,SAST/DAST;threat modelling;secure code review
+resume_006,job_012,0,"No SOC or incident response experience.",,,SOC operations;SIEM;incident response
+resume_006,job_013,0,"No Linux, cloud or CI/CD experience; Docker is listed only.",,Docker,Linux;AWS/Azure/GCP;CI/CD
+resume_006,job_014,0,"No systems administration experience.",,,Linux;Windows Server;VMware
+resume_006,job_015,0,"No infrastructure engineering experience.",,,Kubernetes;Terraform;AWS or GCP
+resume_007,job_001,1,"Python and SQL present but no web framework or API development.",Python;SQL,,Django or Flask;REST;Docker
+resume_007,job_002,1,"Python and SQL demonstrated; no Django or backend service ownership.",Python;SQL,,Django;Docker;Kafka
+resume_007,job_003,1,"SQL and Python only; no API design or platform work.",Python;SQL,,API design;Docker;CI/CD;PostgreSQL
+resume_007,job_004,0,"No frontend development experience.",,,HTML;CSS;JavaScript;React/Vue
+resume_007,job_005,0,"No React or Node.js experience.",,,React;Node.js;TypeScript
+resume_007,job_006,0,"No React or TypeScript experience.",,,React;TypeScript;state management
+resume_007,job_007,3,"Exceeds junior DS requirements across Python, scikit-learn, SQL and statistics.",Python;pandas;scikit-learn;SQL;statistics;Tableau,AWS,Docker
+resume_007,job_008,2,"Strong classical ML and SQL but no PyTorch/TensorFlow or deployment evidence.",Python;scikit-learn;SQL,PyTorch;Docker;AWS,Kubernetes;MLflow;Spark
+resume_007,job_009,1,"No NLP or transformer work; PyTorch appears only in the skills list.",Python,PyTorch,Hugging Face;NLP;spaCy
+resume_007,job_010,0,"No security operations background.",,,SIEM;log analysis;security fundamentals
+resume_007,job_011,0,"No application security experience.",,,SAST/DAST;threat modelling
+resume_007,job_012,0,"No SOC or incident response experience.",,,SOC operations;SIEM;incident response
+resume_007,job_013,1,"Python scripting only; Docker and cloud are listed without evidence.",Python,Docker;AWS,Linux;CI/CD;Kubernetes
+resume_007,job_014,0,"No systems administration experience.",,,Linux;Windows Server;VMware
+resume_007,job_015,0,"No Kubernetes, Terraform or Go experience.",,,Kubernetes;Terraform;AWS or GCP
+resume_008,job_001,1,"Python and SQL present; no web framework or product backend work.",Python;SQL,,Django or Flask;REST
+resume_008,job_002,1,"Python demonstrated but no Django backend service ownership.",Python;SQL,,Django;Spring;Kafka
+resume_008,job_003,1,"Model-serving APIs exist but no public API design or platform ownership.",Python;Docker,Docker,API design;PostgreSQL;CI/CD
+resume_008,job_004,0,"No frontend development experience.",,,HTML;CSS;JavaScript;React/Vue
+resume_008,job_005,0,"No React or Node.js experience.",,,React;Node.js;TypeScript
+resume_008,job_006,0,"No React or TypeScript experience.",,,React;TypeScript;state management
+resume_008,job_007,2,"Python, SQL and scikit-learn exceed the junior bar; overqualified for the level.",Python;scikit-learn;SQL;statistics,,pandas depth;Tableau
+resume_008,job_008,3,"PyTorch, Docker, SageMaker deployment and SQL all demonstrated in production.",Python;PyTorch;Docker;SQL;model deployment,MLflow;Kubernetes,Spark
+resume_008,job_009,3,"Direct NLP match with transformers, Hugging Face, spaCy and retrieval work.",Python;PyTorch;Hugging Face;NLP;spaCy,LLM fine-tuning,information retrieval
+resume_008,job_010,0,"No security operations experience.",,,SIEM;log analysis;security fundamentals
+resume_008,job_011,0,"No application security experience.",,,SAST/DAST;threat modelling
+resume_008,job_012,0,"No SOC or incident response experience.",,,SOC operations;SIEM;incident response
+resume_008,job_013,2,"Docker, AWS and Python scripting demonstrated; Kubernetes and CI/CD thinner.",Docker;AWS;Python;Git,Kubernetes,CI/CD;Terraform;Prometheus
+resume_008,job_014,0,"No Windows Server, VMware or systems administration.",,,Windows Server;VMware;networking
+resume_008,job_015,1,"Docker and AWS present but no Kubernetes, Terraform or Go evidence.",Docker;AWS;Python,Kubernetes;Go,Kubernetes;Terraform;CI/CD
+resume_009,job_001,1,"Python scripting and Linux only; no backend framework or API work.",Python;Git,,Django or Flask;SQL;REST
+resume_009,job_002,0,"No backend application development experience.",,,Java or Python;Spring or Django;PostgreSQL
+resume_009,job_003,0,"No API design or platform engineering experience.",,,API design;PostgreSQL;Docker
+resume_009,job_004,0,"No frontend development experience.",,,HTML;CSS;JavaScript;React/Vue
+resume_009,job_005,0,"No full-stack development experience.",,,React;Node.js;SQL
+resume_009,job_006,0,"No React or TypeScript experience.",,,React;TypeScript;state management
+resume_009,job_007,0,"No data science or statistics experience.",,,Python;pandas;scikit-learn;statistics
+resume_009,job_008,0,"No ML engineering experience.",,,PyTorch/TensorFlow;model deployment
+resume_009,job_009,0,"No NLP experience.",,,PyTorch;Hugging Face;NLP
+resume_009,job_010,3,"Direct match on SIEM, log analysis, Linux, networking and security fundamentals.",SIEM;log analysis;Linux;networking;MITRE ATT&CK,Python,AWS security
+resume_009,job_011,1,"Operational security background but no code review, SAST or threat modelling.",Python,,SAST/DAST;threat modelling;secure code review
+resume_009,job_012,3,"SOC operations, Splunk, incident triage and ATT&CK all demonstrated.",SOC operations;SIEM;incident response;MITRE ATT&CK,Python,SOAR automation
+resume_009,job_013,1,"Linux and scripting present; no Docker, CI/CD or cloud build experience.",Linux;Python;Git,,Docker;CI/CD;AWS/Azure/GCP
+resume_009,job_014,1,"Linux administration and networking shown but no Windows Server or VMware.",Linux;networking,,Windows Server;VMware;Bash or PowerShell
+resume_009,job_015,0,"No Kubernetes, Terraform or platform engineering work.",,,Kubernetes;Terraform;AWS or GCP;Go
+resume_010,job_001,1,"Python code review is relevant but no web service or API development.",Python,,Django or Flask;REST;SQL
+resume_010,job_002,1,"Java and Python familiarity but no backend service ownership.",Java;Python,,Spring or Django;PostgreSQL
+resume_010,job_003,1,"No API design or platform engineering evidence.",Python,,API design;PostgreSQL;Docker;CI/CD
+resume_010,job_004,0,"No frontend development experience.",,,HTML;CSS;JavaScript;React/Vue
+resume_010,job_005,0,"No React or Node.js experience.",,,React;Node.js;SQL
+resume_010,job_006,0,"No React or TypeScript experience.",,,React;TypeScript;state management
+resume_010,job_007,0,"No data science experience.",,,Python;pandas;scikit-learn;statistics
+resume_010,job_008,0,"No ML engineering experience.",,,PyTorch/TensorFlow;model deployment
+resume_010,job_009,0,"No NLP experience.",,,PyTorch;Hugging Face;NLP
+resume_010,job_010,2,"Security fundamentals strong but no SIEM, SOC or alert triage experience.",Linux;security fundamentals,,SIEM;log analysis;incident triage
+resume_010,job_011,3,"Direct match: secure code review, SAST/DAST, OWASP and threat modelling.",Secure code review;OWASP;SAST/DAST;threat modelling;CI/CD security,Burp Suite;Kubernetes;Go,AWS IAM depth
+resume_010,job_012,2,"Solid security background but no SOC operations or SIEM ownership.",Linux;security fundamentals,,SOC operations;SIEM;incident response
+resume_010,job_013,1,"CI/CD security work is adjacent; no Linux ops or cloud infrastructure ownership.",CI/CD;Linux,,Docker;AWS/Azure/GCP;Bash or Python
+resume_010,job_014,1,"Linux exposure only; no Windows Server, VMware or enterprise networking.",Linux,,Windows Server;VMware;networking
+resume_010,job_015,1,"Kubernetes and IAM knowledge listed but no infrastructure engineering delivery.",Linux,Kubernetes;AWS IAM,Terraform;Go;CI/CD
+resume_011,job_001,1,"Python and Linux scripting but no web application or API development.",Python;Git,,Django or Flask;REST;SQL
+resume_011,job_002,1,"Python scripting only; no Django services or product backend ownership.",Python;SQL,,Django;Spring;Kafka
+resume_011,job_003,2,"Kubernetes, Docker, Python and CI/CD demonstrated; PostgreSQL and API design missing.",Docker;Kubernetes;CI/CD;Python,AWS,API design;PostgreSQL;GraphQL
+resume_011,job_004,0,"No frontend development experience.",,,HTML;CSS;JavaScript;React/Vue
+resume_011,job_005,0,"No React or Node.js experience.",,,React;Node.js;SQL
+resume_011,job_006,0,"No React or TypeScript experience.",,,React;TypeScript;state management
+resume_011,job_007,0,"No data science or statistical modelling experience.",,,Python;pandas;scikit-learn;statistics
+resume_011,job_008,1,"Docker and AWS present but no ML frameworks or model deployment work.",Docker;AWS,,PyTorch/TensorFlow;model deployment;SQL
+resume_011,job_009,0,"No NLP or transformer experience.",,,PyTorch;Hugging Face;NLP
+resume_011,job_010,1,"Linux and AWS familiarity but no SIEM or incident triage.",Linux,,SIEM;log analysis;security fundamentals
+resume_011,job_011,2,"CI/CD pipelines, Kubernetes and cloud IAM are relevant to pipeline security; no SAST or threat modelling.",CI/CD;Kubernetes;Linux,,SAST/DAST;threat modelling;secure code review
+resume_011,job_012,1,"Logging and monitoring tooling is adjacent but no SOC or incident response.",Linux,,SOC operations;SIEM;incident response
+resume_011,job_013,3,"Demonstrates Linux, Docker, AWS, CI/CD, Bash/Python and Git in production.",Linux;Docker;AWS;CI/CD;Bash;Python;Git,Terraform;Kubernetes,Prometheus depth
+resume_011,job_014,1,"Linux and networking basics only; no Windows Server or VMware administration.",Linux,Bash,Windows Server;VMware;PowerShell
+resume_011,job_015,3,"Kubernetes, Terraform, AWS, Python and CI/CD all demonstrated at scale.",Kubernetes;Terraform;AWS;Python;CI/CD;Git,Go,Helm;OpenTelemetry
+resume_012,job_001,0,"No application development or web framework experience.",,,Python;Django or Flask;SQL
+resume_012,job_002,0,"No backend application development experience.",,,Java or Python;Spring or Django
+resume_012,job_003,0,"No API or platform engineering experience.",,,API design;PostgreSQL;Docker
+resume_012,job_004,0,"No frontend development experience.",,,HTML;CSS;JavaScript;React/Vue
+resume_012,job_005,0,"No full-stack development experience.",,,React;Node.js;SQL
+resume_012,job_006,0,"No React or TypeScript experience.",,,React;TypeScript;state management
+resume_012,job_007,0,"No data science experience.",,,Python;pandas;scikit-learn;statistics
+resume_012,job_008,0,"No ML engineering experience.",,,PyTorch/TensorFlow;model deployment
+resume_012,job_009,0,"No NLP experience.",,,PyTorch;Hugging Face;NLP
+resume_012,job_010,1,"Linux and networking administration is adjacent but no SIEM or triage work.",Linux;networking,,SIEM;log analysis;security fundamentals
+resume_012,job_011,0,"No application security experience.",,,SAST/DAST;threat modelling;secure code review
+resume_012,job_012,1,"Systems and log exposure but no SOC operations or incident response.",Linux,,SOC operations;SIEM;incident response
+resume_012,job_013,1,"Linux, Bash and Git present; Docker, CI/CD and cloud are listed only.",Linux;Bash;Git,Docker;AWS,CI/CD;Kubernetes
+resume_012,job_014,3,"Direct match on Linux, Windows Server, VMware, networking and Bash.",Linux;Windows Server;VMware;networking;Bash;PowerShell,Ansible,AWS;monitoring depth
+resume_012,job_015,1,"Kubernetes, Terraform and AWS appear only in the skills list.",Linux,Bash;Kubernetes;Terraform;AWS;Python,CI/CD;Go
+resume_013,job_001,1,"Python coursework only; no web framework, SQL or API evidence.",Python;Git,,Django or Flask;SQL;REST
+resume_013,job_002,0,"No backend development experience.",,,Java or Python;Spring or Django;PostgreSQL
+resume_013,job_003,0,"No API design or platform experience.",,,API design;PostgreSQL;Docker
+resume_013,job_004,0,"No frontend framework or JavaScript application work.",,,HTML;CSS;JavaScript;React/Vue
+resume_013,job_005,0,"No full-stack development experience.",,,React;Node.js;SQL
+resume_013,job_006,0,"No React or TypeScript experience.",,,React;TypeScript;state management
+resume_013,job_007,0,"No data science experience.",,,Python;pandas;scikit-learn;statistics
+resume_013,job_008,0,"No ML engineering experience.",,,PyTorch/TensorFlow;model deployment
+resume_013,job_009,0,"No NLP experience.",,,PyTorch;Hugging Face;NLP
+resume_013,job_010,2,"Entry-level IT with Linux and Wireshark lab work; fits the 0-2 year junior bar.",Linux;networking,,SIEM;log analysis;incident response
+resume_013,job_011,0,"No secure code review or application security experience.",,,SAST/DAST;threat modelling;secure code review
+resume_013,job_012,1,"General IT support only; no SOC operations or SIEM hands-on work.",Linux,,SOC operations;SIEM;incident response
+resume_013,job_013,1,"Linux and Git basics; Docker, AWS, Terraform and CI/CD are listed without evidence.",Linux;Git;Python,Bash;Docker;AWS;Terraform;Kubernetes,CI/CD;Prometheus
+resume_013,job_014,1,"Helpdesk Windows support only; no server administration or virtualisation.",Linux,,Windows Server;VMware;networking
+resume_013,job_015,0,"No infrastructure delivery experience; tooling is listed only.",,Kubernetes;Terraform;AWS;Go,Kubernetes;Terraform;CI/CD
+resume_014,job_001,0,"Frontend-only profile with no backend language experience.",,,Python;Django or Flask;SQL
+resume_014,job_002,0,"No backend development experience.",,,Java or Python;Spring or Django
+resume_014,job_003,0,"No API design or platform work.",,,API design;PostgreSQL;Docker
+resume_014,job_004,3,"Direct fit: HTML, CSS, JavaScript, Vue and Git with one year of delivery.",HTML;CSS;JavaScript;Vue;Git,React;TypeScript,Jest;accessibility depth
+resume_014,job_005,1,"Frontend skills present but no Node.js or SQL evidence.",JavaScript;React,React;Node.js,Node.js;SQL;TypeScript
+resume_014,job_006,1,"React appears only in the skills list and TypeScript is not demonstrated.",HTML;CSS;JavaScript,React;TypeScript,React;TypeScript;state management
+resume_014,job_007,0,"No data science experience.",,,Python;pandas;scikit-learn;statistics
+resume_014,job_008,0,"No ML engineering experience.",,,PyTorch/TensorFlow;model deployment
+resume_014,job_009,0,"No NLP experience.",,,PyTorch;Hugging Face;NLP
+resume_014,job_010,0,"No security operations experience.",,,SIEM;log analysis;security fundamentals
+resume_014,job_011,0,"No application security experience.",,,SAST/DAST;threat modelling
+resume_014,job_012,0,"No SOC or incident response experience.",,,SOC operations;SIEM;incident response
+resume_014,job_013,0,"No Linux, cloud or CI/CD experience.",,,Linux;Docker;AWS/Azure/GCP;CI/CD
+resume_014,job_014,0,"No systems administration experience.",,,Linux;Windows Server;VMware
+resume_014,job_015,0,"No infrastructure engineering experience.",,,Kubernetes;Terraform;AWS or GCP
+resume_015,job_001,0,"Java only; no Python or Django experience for this Python role.",,,Python;Django or Flask
+resume_015,job_002,2,"Java, Spring, Oracle and JUnit are a strong core; no container or cloud evidence.",Java;Spring;PostgreSQL;REST;JUnit,Docker;AWS;Kubernetes;Kafka,Kafka;Kubernetes
+resume_015,job_003,1,"Backend APIs exist but the role requires Python or Node/TypeScript.",REST;SQL,,Python or Node/TS;PostgreSQL;Docker;CI/CD
+resume_015,job_004,0,"No frontend development experience.",,,HTML;CSS;JavaScript;React/Vue
+resume_015,job_005,0,"No React or Node.js experience.",,,React;Node.js;TypeScript
+resume_015,job_006,0,"No React or TypeScript experience.",,,React;TypeScript;state management
+resume_015,job_007,0,"No data science experience.",,,Python;pandas;scikit-learn;statistics
+resume_015,job_008,0,"No ML engineering experience.",,,PyTorch/TensorFlow;model deployment
+resume_015,job_009,0,"No NLP experience.",,,PyTorch;Hugging Face;NLP
+resume_015,job_010,0,"No security operations experience.",,,SIEM;log analysis;security fundamentals
+resume_015,job_011,1,"Java code familiarity helps but no security review, SAST or threat modelling.",Java,,SAST/DAST;threat modelling;OWASP
+resume_015,job_012,0,"No SOC or incident response experience.",,,SOC operations;SIEM;incident response
+resume_015,job_013,1,"Linux and scripting only; Docker and AWS are listed without evidence.",Linux,Docker;AWS,CI/CD;Kubernetes
+resume_015,job_014,1,"Linux exposure but no Windows Server, VMware or networking administration.",Linux,,Windows Server;VMware;networking
+resume_015,job_015,1,"Docker, AWS and Kubernetes appear only in the skills list.",Linux,Docker;AWS;Kubernetes,Terraform;Go;CI/CD
+resume_016,job_001,1,"SQL and some Python but no web framework or API development.",Python;SQL,,Django or Flask;REST
+resume_016,job_002,0,"No backend application development experience.",,,Java or Python;Spring or Django
+resume_016,job_003,0,"No API design or platform work.",,,API design;PostgreSQL;Docker
+resume_016,job_004,0,"No frontend development experience.",,,HTML;CSS;JavaScript;React/Vue
+resume_016,job_005,0,"No React or Node.js experience.",,,React;Node.js;TypeScript
+resume_016,job_006,0,"No React or TypeScript experience.",,,React;TypeScript;state management
+resume_016,job_007,2,"Strong SQL, statistics and visualisation; modelling experience is limited and scikit-learn is listed only.",Python;SQL;statistics;Tableau;Power BI,scikit-learn,pandas depth;A/B testing depth
+resume_016,job_008,0,"No ML framework or deployment experience.",,PyTorch,PyTorch/TensorFlow;model deployment;Docker
+resume_016,job_009,0,"No NLP or transformer experience.",,,PyTorch;Hugging Face;NLP
+resume_016,job_010,0,"No security operations experience.",,,SIEM;log analysis;security fundamentals
+resume_016,job_011,0,"No application security experience.",,,SAST/DAST;threat modelling
+resume_016,job_012,0,"No SOC or incident response experience.",,,SOC operations;SIEM;incident response
+resume_016,job_013,0,"No Linux, Docker or CI/CD experience.",,,Linux;Docker;CI/CD
+resume_016,job_014,0,"No systems administration experience.",,,Linux;Windows Server;VMware
+resume_016,job_015,0,"No infrastructure engineering experience.",,,Kubernetes;Terraform;AWS or GCP
+resume_017,job_001,1,"Python and SQL but no web framework or product API work.",Python;SQL,,Django or Flask;REST
+resume_017,job_002,1,"Python services exist but no Django or backend product ownership.",Python;SQL,,Django;Spring;Kafka
+resume_017,job_003,1,"Model-serving APIs only; no public API design or platform engineering.",Python;Docker,Docker;Kubernetes,API design;PostgreSQL;GraphQL
+resume_017,job_004,0,"No frontend development experience.",,,HTML;CSS;JavaScript;React/Vue
+resume_017,job_005,0,"No React or Node.js experience.",,,React;Node.js;TypeScript
+resume_017,job_006,0,"No React or TypeScript experience.",,,React;TypeScript;state management
+resume_017,job_007,2,"Python, SQL and scikit-learn demonstrated; the role is junior relative to his experience.",Python;SQL;scikit-learn,,pandas depth;statistics depth
+resume_017,job_008,3,"PyTorch, TensorFlow, Docker, Kubernetes, MLflow and deployment all evidenced.",Python;PyTorch;TensorFlow;Docker;Kubernetes;SQL;model deployment,Spark,Terraform
+resume_017,job_009,2,"ML platform skills strong but NLP-specific transformer work is limited.",Python;PyTorch,Spark;Go,Hugging Face;spaCy;NLP depth
+resume_017,job_010,0,"No security operations experience.",,,SIEM;log analysis;security fundamentals
+resume_017,job_011,0,"No application security experience.",,,SAST/DAST;threat modelling
+resume_017,job_012,0,"No SOC or incident response experience.",,,SOC operations;SIEM;incident response
+resume_017,job_013,3,"Docker, Kubernetes, AWS, CI/CD and Python scripting all demonstrated.",Linux;Docker;Kubernetes;AWS;CI/CD;Python,Terraform,Prometheus
+resume_017,job_014,1,"Linux usage present but no Windows Server, VMware or enterprise networking.",Linux,Python,Windows Server;VMware;networking
+resume_017,job_015,2,"Kubernetes, AWS, Python and CI/CD demonstrated; Terraform and Go are listed only.",Kubernetes;AWS;Python;CI/CD,Terraform;Go,Helm;OpenTelemetry
+resume_018,job_001,3,"Flask, MySQL, REST and Git demonstrated across two years; fits the junior band.",Python;Flask;SQL;REST;Git,Docker;AWS,pytest;CI/CD
+resume_018,job_002,2,"Python and Flask demonstrated but only two years against a 3+ requirement.",Python;SQL;REST,Docker,Spring;Kafka;Kubernetes
+resume_018,job_003,2,"REST APIs and SQL present; Docker is listed only and GraphQL is missing.",REST;Python;SQL,Docker;Kubernetes,GraphQL;CI/CD
+resume_018,job_004,2,"HTML, CSS, JavaScript and some React demonstrated; appropriate level.",HTML;CSS;JavaScript;React,,TypeScript;Jest
+resume_018,job_005,1,"React is shallow and Node.js is not demonstrated; SQL and JavaScript are solid.",React;SQL;REST,TypeScript,Node.js;TypeScript;Docker
+resume_018,job_006,1,"Some React but no TypeScript or state management evidence.",React;HTML;CSS,TypeScript,TypeScript;state management;Jest
+resume_018,job_007,1,"SQL and Python basics only; no modelling or statistics evidence.",Python;SQL,,pandas;scikit-learn;statistics
+resume_018,job_008,0,"No ML frameworks or deployment experience.",,,PyTorch/TensorFlow;model deployment
+resume_018,job_009,0,"No NLP experience.",,,PyTorch;Hugging Face;NLP
+resume_018,job_010,0,"No security operations experience.",,,SIEM;log analysis;security fundamentals
+resume_018,job_011,0,"No application security experience.",,,SAST/DAST;threat modelling
+resume_018,job_012,0,"No SOC or incident response experience.",,,SOC operations;SIEM;incident response
+resume_018,job_013,1,"Linux and Git basics; Docker, AWS and Kubernetes are listed only.",Linux;Git,Docker;AWS;Kubernetes,CI/CD;Bash depth
+resume_018,job_014,0,"No systems administration experience.",,,Linux;Windows Server;VMware
+resume_018,job_015,0,"No infrastructure or platform engineering experience.",,Kubernetes;Terraform,Kubernetes;Terraform;AWS or GCP;Go
+resume_019,job_001,0,"No Python web application development for a Django/Flask role.",,Python,Python;Django or Flask;SQL
+resume_019,job_002,0,"No Java or Django application services.",,Python,Java or Python;Spring or Django;PostgreSQL
+resume_019,job_003,2,"Kubernetes, Docker, Terraform and Go strong; PostgreSQL and public API design missing.",Kubernetes;Docker;Terraform;Go;CI/CD,Python,API design;PostgreSQL;GraphQL
+resume_019,job_004,0,"No frontend development experience.",,,HTML;CSS;JavaScript;React/Vue
+resume_019,job_005,0,"No React or Node.js experience.",,,React;Node.js;SQL
+resume_019,job_006,0,"No React or TypeScript experience.",,,React;TypeScript;state management
+resume_019,job_007,0,"No data science experience.",,,Python;pandas;scikit-learn;statistics
+resume_019,job_008,2,"Kubernetes, Docker, AWS and CI/CD support ML serving well; no model development.",Kubernetes;Docker;AWS;CI/CD,Python,PyTorch/TensorFlow;model development
+resume_019,job_009,0,"No NLP or transformer experience.",,,PyTorch;Hugging Face;NLP
+resume_019,job_010,1,"Platform hardening knowledge is adjacent but no SOC or triage experience.",Linux,,SIEM;log analysis;security fundamentals
+resume_019,job_011,2,"Kubernetes hardening, cloud IAM and CI/CD pipelines are relevant; no code review or SAST.",Kubernetes;CI/CD;Linux,,SAST/DAST;threat modelling;secure code review
+resume_019,job_012,1,"Infrastructure and logging adjacency only; no SOC operations.",Linux,,SOC operations;SIEM;incident response
+resume_019,job_013,3,"Linux, Docker, AWS, CI/CD, Bash and Kubernetes all demonstrated at scale.",Linux;Docker;AWS;CI/CD;Bash;Kubernetes;Terraform;Git,Go,Prometheus depth
+resume_019,job_014,2,"Strong Linux and scripting but no Windows Server, VMware or legacy networking work.",Linux;Bash,,Windows Server;VMware;PowerShell
+resume_019,job_015,3,"Direct match: Kubernetes, Terraform, AWS/GCP, Go, CI/CD and Helm.",Kubernetes;Terraform;AWS;GCP;Go;CI/CD;Helm,Python,OpenTelemetry;Istio
+resume_020,job_001,0,"No backend or Python web development experience.",,Python;SQL,Python;Django or Flask;REST
+resume_020,job_002,0,"No backend application development experience.",,,Java or Python;Spring or Django
+resume_020,job_003,0,"No API design or platform work.",,,API design;PostgreSQL;Docker
+resume_020,job_004,2,"JavaScript, HTML/CSS and Git with shipped personal projects; junior-appropriate.",HTML;CSS;JavaScript;Git,React,React or Vue;TypeScript
+resume_020,job_005,0,"No React, Node.js or SQL evidence.",,React;SQL,React;Node.js;SQL
+resume_020,job_006,0,"React and TypeScript appear only in the skills list.",,React;TypeScript,React;TypeScript;state management
+resume_020,job_007,0,"No data science experience.",,Python,pandas;scikit-learn;statistics;SQL
+resume_020,job_008,0,"No ML engineering experience.",,,PyTorch/TensorFlow;model deployment
+resume_020,job_009,0,"No NLP experience.",,,PyTorch;Hugging Face;NLP
+resume_020,job_010,0,"No security operations experience.",,,SIEM;log analysis;security fundamentals
+resume_020,job_011,0,"No application security experience.",,,SAST/DAST;threat modelling
+resume_020,job_012,0,"No SOC or incident response experience.",,,SOC operations;SIEM;incident response
+resume_020,job_013,0,"No Linux, Docker or cloud experience.",,,Linux;Docker;AWS/Azure/GCP;CI/CD
+resume_020,job_014,0,"No systems administration experience.",,,Linux;Windows Server;VMware
+resume_020,job

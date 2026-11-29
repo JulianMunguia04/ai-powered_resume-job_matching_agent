@@ -1,0 +1,36 @@
+id,type,title_or_name,job_family,level_or_note
+resume_001,resume,Priya Raghunathan,Backend,3 years; Python/Django
+resume_002,resume,Daniel Okafor,Backend,1 year; Java/Spring
+resume_003,resume,Mei-Ling Chen,Data/ML,Recent MSc graduate; research NLP
+resume_004,resume,Tomasz Wojcik,Frontend,2 years; React/TypeScript
+resume_005,resume,Aisha Bello,Full-Stack,4 years; TypeScript/Node
+resume_006,resume,Connor MacAllister,Frontend,Career transitioner; bootcamp
+resume_007,resume,Sofía Herrera,Data/ML,5 years; analytics-heavy DS
+resume_008,resume,Yuki Tanaka,Data/ML,3 years; applied NLP
+resume_009,resume,Marcus Lindqvist,Security,2 years; SOC analyst
+resume_010,resume,Ngozi Adeyemi,Security,4 years; AppSec
+resume_011,resume,Ravi Krishnan,DevOps,3 years; AWS/Kubernetes
+resume_012,resume,Hannah Vogel,DevOps,8 years; legacy sysadmin
+resume_013,resume,Liam O'Sullivan,DevOps,Recent grad; keyword-heavy resume
+resume_014,resume,Farah Haddad,Frontend,1 year; Vue
+resume_015,resume,Diego Ramos,Backend,6 years; Java enterprise
+resume_016,resume,Emily Whitfield,Data/ML,4 years; analyst transitioning
+resume_017,resume,Kwame Mensah,Data/ML,2 years; ML platform
+resume_018,resume,Ines Moreau,Full-Stack,2 years; Python/Flask + React
+resume_019,resume,Viktor Petrov,DevOps,5 years; platform/infra
+resume_020,resume,Chloe Nakamura,Frontend,Self-taught; game dev background
+job_001,job,Junior Backend Developer,Backend Software Engineering,Junior; 0-2 years; Northwind Labs
+job_002,job,Software Engineer - Backend,Backend Software Engineering,Mid-level; 3+ years; Kestrel Systems
+job_003,job,API / Platform Engineer,Backend Software Engineering,Mid-level; 3+ years; Blue Harbor Tech
+job_004,job,Junior Frontend Developer,Frontend and Full-Stack Development,Junior; 0-2 years; Marshlight Software
+job_005,job,Full-Stack Software Developer,Frontend and Full-Stack Development,Mid-level; 3+ years; Ternwell Data
+job_006,job,React / TypeScript Developer,Frontend and Full-Stack Development,Mid-level; 2+ years; Bright Anvil
+job_007,job,Junior Data Scientist,Data Science and Machine Learning,Junior; 0-2 years; Cobalt Ridge Analytics
+job_008,job,Machine Learning Engineer,Data Science and Machine Learning,Mid-level; 3+ years; Verdant Grid
+job_009,job,AI / NLP Developer,Data Science and Machine Learning,Mid-level; 2+ years; Lumen Freight
+job_010,job,Junior Security Analyst,Cybersecurity,Junior; 0-2 years; Ironvale Security
+job_011,job,Application Security Engineer,Cybersecurity,Mid-level; 3+ years; Quarryline
+job_012,job,Security Operations Analyst,Cybersecurity,Mid-level; 1-3 years; Sablefin
+job_013,job,Junior DevOps Engineer,DevOps and Systems Engineering,Junior; 0-2 years; Halcyon Health Tech
+job_014,job,Systems Engineer,DevOps and Systems Engineering,Senior; 4+ years; Pier 9 Logistics
+job_015,job,Infrastructure / Platform Engineer,DevOps and Systems Engineering,Senior; 4+ years; Orchid Byte
