@@ -1,7 +1,7 @@
 resume_id,job_id,suggested_relevance_label,explanation,demonstrated_skill_overlap,listed_only_skill_overlap,missing_required_skills
-resume_001,job_001,3,"Strong fit; demonstrates every required skill with production evidence.",Python;Django;SQL;REST;Git,Docker,AWS,pytest,
-resume_001,job_002,3,"Meets backend requirements with Django and PostgreSQL; lacks distributed-systems depth.",Python;Django;PostgreSQL;REST;pytest,Kubernetes,Kafka,
-resume_001,job_003,3,"REST design and PostgreSQL demonstrated; GraphQL not evidenced.",REST;Python;PostgreSQL;Docker;CI/CD,Kubernetes,GraphQL;Go;Terraform,
+resume_001,job_001,3,"Strong fit; demonstrates every required skill with production evidence.",Python;Django;SQL;REST;Git,Docker;AWS;pytest,
+resume_001,job_002,3,"Meets backend requirements with Django and PostgreSQL; lacks distributed-systems depth.",Python;Django;PostgreSQL;REST;pytest,Kubernetes;Kafka,
+resume_001,job_003,3,"REST design and PostgreSQL demonstrated; GraphQL not evidenced.",REST;Python;PostgreSQL;Docker;CI/CD,Kubernetes,GraphQL;Go;Terraform
 resume_001,job_004,0,"No frontend evidence; resumes lists no React or Vue work.",,,HTML;CSS;JavaScript;React/Vue
 resume_001,job_005,1,"Backend-only profile; React and Node.js absent from evidence.",SQL;REST,Python,React;Node.js;TypeScript
 resume_001,job_006,0,"No React or TypeScript experience at all.",,,React;TypeScript;state management;Jest
@@ -298,4 +298,4 @@ resume_020,job_011,0,"No application security experience.",,,SAST/DAST;threat mo
 resume_020,job_012,0,"No SOC or incident response experience.",,,SOC operations;SIEM;incident response
 resume_020,job_013,0,"No Linux, Docker or cloud experience.",,,Linux;Docker;AWS/Azure/GCP;CI/CD
 resume_020,job_014,0,"No systems administration experience.",,,Linux;Windows Server;VMware
-resume_020,job
+resume_020,job_015,0,"AI-suggested reconstruction: no infrastructure or platform engineering experience; AWS and Python appear only in the skills list, while Kubernetes, Terraform and CI/CD are entirely absent.",,AWS;Python,Kubernetes;Terraform;CI/CD
