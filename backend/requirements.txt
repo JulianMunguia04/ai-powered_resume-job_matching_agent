@@ -12,6 +12,7 @@ openai==2.44.0
 Flask-Limiter==4.1.1
 python-dotenv==1.2.4
 redis>=5,<8
+matplotlib
 
 #Command to install Depedencies
 #python -m pip install -r backend/requirements.txt

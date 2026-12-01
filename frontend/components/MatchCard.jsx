@@ -1,8 +1,34 @@
-
 import Link from "next/link";
 
+// Turn any value (string, number, object, array) into safe renderable text.
+// Guards against API payloads where fields like `evidence` or `explanation`
+// are objects instead of strings.
+function toText(value) {
+  if (value == null) return "";
+  if (typeof value === "string") return value;
+  if (typeof value === "number" || typeof value === "boolean") {
+    return String(value);
+  }
+  if (Array.isArray(value)) {
+    return value.map(toText).filter(Boolean).join(" ");
+  }
+  if (typeof value === "object") {
+    return (
+      value.evidence ||
+      value.explanation ||
+      value.text ||
+      value.description ||
+      value.name ||
+      value.requirement ||
+      value.field ||
+      ""
+    );
+  }
+  return "";
+}
+
 function StatusBadge({ status }) {
-  const normalizedStatus = (status || "unknown")
+  const normalizedStatus = (toText(status) || "unknown")
     .toLowerCase()
     .replaceAll(" ", "_");
 
@@ -16,12 +42,12 @@ function StatusBadge({ status }) {
 
   return (
     <span className={`match-status match-status-${normalizedStatus}`}>
-      {labels[normalizedStatus] || status || "Unknown"}
+      {labels[normalizedStatus] || toText(status) || "Unknown"}
     </span>
   );
 }
 
-function MatchList({ title, items, emptyMessage }) {
+function MatchList({ title, items }) {
   if (!items?.length) return null;
 
   return (
@@ -29,34 +55,50 @@ function MatchList({ title, items, emptyMessage }) {
       <h4>{title}</h4>
       <ul className="match-bullet-list">
         {items.map((item, index) => (
-          <li key={`${title}-${index}`}>{item}</li>
+          <li key={`${title}-${index}`}>{toText(item)}</li>
         ))}
       </ul>
     </div>
   );
 }
 
-export default function MatchCard({
-  match,
-  type,
-}) {
+function EvidenceList({ label, items }) {
+  if (!items?.length) return null;
+
+  return (
+    <div className="match-evidence">
+      <span>{label}</span>
+      {items.map((evidence, index) => (
+        <p key={index}>{toText(evidence)}</p>
+      ))}
+    </div>
+  );
+}
+
+function RequirementRow({ status, primary, explanation }) {
+  return (
+    <div className="match-requirement-item">
+      <StatusBadge status={status} />
+      <p>{toText(primary)}</p>
+      {explanation ? <p>{toText(explanation)}</p> : null}
+    </div>
+  );
+}
+
+export default function MatchCard({ match, type }) {
   const analysis = match.explanation?.analysis || {};
   const matching = match.matching || {};
   const score = Number(match.scores?.hybrid);
 
-  const percentage = Number.isFinite(score)
-    ? Math.round(score * 100)
-    : null;
+  const percentage = Number.isFinite(score) ? Math.round(score * 100) : null;
 
   const isResumeMatch = type === "resume";
 
-  const profile = isResumeMatch
-    ? match.job
-    : match.applicant;
+  const profile = isResumeMatch ? match.job : match.applicant;
 
   const profileName = isResumeMatch
-    ? profile?.title || "Untitled job"
-    : profile?.candidate_name || "Candidate profile";
+    ? toText(profile?.title) || "Untitled job"
+    : toText(profile?.candidate_name) || "Candidate profile";
 
   const profileId = profile?.id;
 
@@ -67,22 +109,13 @@ export default function MatchCard({
     : null;
 
   const skillComparison =
-    analysis.skill_comparison ||
-    matching.requirements ||
-    [];
+    analysis.skill_comparison || matching.requirements || [];
 
   const requirementsSummary =
-    matching.summary ||
-    analysis.requirement_matching?.summary ||
-    {};
+    matching.summary || analysis.requirement_matching?.summary || {};
 
-  const educationRequirements =
-    matching.education_requirements ||
-    [];
-
-  const experienceRequirements =
-    matching.experience_requirements ||
-    [];
+  const educationRequirements = matching.education_requirements || [];
+  const experienceRequirements = matching.experience_requirements || [];
 
   return (
     <article className="match-card">
@@ -122,27 +155,20 @@ export default function MatchCard({
         {analysis.match_summary && (
           <div className="match-detail-group">
             <h4>Match summary</h4>
-            <p>{analysis.match_summary}</p>
+            <p>{toText(analysis.match_summary)}</p>
           </div>
         )}
 
         {analysis.overall_assessment && (
           <div className="match-detail-group">
             <h4>Overall assessment</h4>
-            <p>{analysis.overall_assessment}</p>
+            <p>{toText(analysis.overall_assessment)}</p>
           </div>
         )}
 
         <div className="match-two-column">
-          <MatchList
-            title="Strengths"
-            items={analysis.strengths}
-          />
-
-          <MatchList
-            title="Areas of concern"
-            items={analysis.gaps}
-          />
+          <MatchList title="Strengths" items={analysis.strengths} />
+          <MatchList title="Areas of concern" items={analysis.gaps} />
         </div>
 
         {skillComparison.length > 0 && (
@@ -160,15 +186,15 @@ export default function MatchCard({
 
             <div className="match-skills-list">
               {skillComparison.map((item, index) => {
-                const requirement =
-                  typeof item === "string"
-                    ? item
-                    : item.requirement || item.name || "Requirement";
+                const isString = typeof item === "string";
 
-                const status =
-                  typeof item === "string"
-                    ? "unknown"
-                    : item.status;
+                const requirement = isString
+                  ? item
+                  : toText(item.requirement) ||
+                    toText(item.name) ||
+                    "Requirement";
+
+                const status = isString ? "unknown" : item.status;
 
                 return (
                   <div
@@ -178,28 +204,22 @@ export default function MatchCard({
                     <div className="match-skill-main">
                       <strong>{requirement}</strong>
 
-                      {item.explanation && (
-                        <p>{item.explanation}</p>
+                      {!isString && item.explanation ? (
+                        <p>{toText(item.explanation)}</p>
+                      ) : null}
+
+                      {!isString && (
+                        <EvidenceList
+                          label="Resume evidence:"
+                          items={item.evidence}
+                        />
                       )}
 
-                      {item.evidence?.length > 0 && (
-                        <div className="match-evidence">
-                          <span>Resume evidence:</span>
-                          {item.evidence.map((evidence, evidenceIndex) => (
-                            <p key={evidenceIndex}>{evidence}</p>
-                          ))}
-                        </div>
-                      )}
-
-                      {item.transferable_evidence?.length > 0 && (
-                        <div className="match-evidence">
-                          <span>Transferable evidence:</span>
-                          {item.transferable_evidence.map(
-                            (evidence, evidenceIndex) => (
-                              <p key={evidenceIndex}>{evidence}</p>
-                            )
-                          )}
-                        </div>
+                      {!isString && (
+                        <EvidenceList
+                          label="Transferable evidence:"
+                          items={item.transferable_evidence}
+                        />
                       )}
                     </div>
 
@@ -219,15 +239,16 @@ export default function MatchCard({
                 <h4>Education requirements</h4>
 
                 {educationRequirements.map((item, index) => (
-                  <div className="match-requirement-item" key={index}>
-                    <StatusBadge status={item.status} />
-                    <p>
-                      {item.requirement?.description ||
-                        item.requirement?.field ||
-                        "Education requirement"}
-                    </p>
-                    {item.explanation && <p>{item.explanation}</p>}
-                  </div>
+                  <RequirementRow
+                    key={index}
+                    status={item.status}
+                    primary={
+                      toText(item.requirement?.description) ||
+                      toText(item.requirement?.field) ||
+                      "Education requirement"
+                    }
+                    explanation={item.explanation}
+                  />
                 ))}
               </div>
             )}
@@ -237,14 +258,15 @@ export default function MatchCard({
                 <h4>Experience requirements</h4>
 
                 {experienceRequirements.map((item, index) => (
-                  <div className="match-requirement-item" key={index}>
-                    <StatusBadge status={item.status} />
-                    <p>
-                      {item.requirement?.evidence ||
-                        "Experience requirement"}
-                    </p>
-                    {item.explanation && <p>{item.explanation}</p>}
-                  </div>
+                  <RequirementRow
+                    key={index}
+                    status={item.status}
+                    primary={
+                      toText(item.requirement?.evidence) ||
+                      "Experience requirement"
+                    }
+                    explanation={item.explanation}
+                  />
                 ))}
               </div>
             )}
@@ -254,7 +276,7 @@ export default function MatchCard({
         {analysis.recommendation && (
           <div className="match-recommendation">
             <h4>Recommendation</h4>
-            <p>{analysis.recommendation}</p>
+            <p>{toText(analysis.recommendation)}</p>
           </div>
         )}
       </div>
@@ -266,9 +288,7 @@ export default function MatchCard({
             <span aria-hidden="true">→</span>
           </Link>
         ) : (
-          <span className="match-profile-unavailable">
-            Profile unavailable
-          </span>
+          <span className="match-profile-unavailable">Profile unavailable</span>
         )}
       </div>
     </article>

@@ -1,0 +1,52 @@
+{
+    "experiment": "Experiment 1 - Matching Performance",
+    "resumes": 20,
+    "jobs": 15,
+    "pairs": 300,
+    "methods": 5,
+    "total_scored_results": 1500,
+    "relevance_threshold": 2,
+    "ranking_cutoff": 5,
+    "metrics": [
+        {
+            "method": "semantic",
+            "method_label": "Semantic",
+            "ndcg_at_5": 0.8773803872619655,
+            "precision_at_5": 0.4600000000000001,
+            "mrr": 0.8972222222222221,
+            "resume_count": 20
+        },
+        {
+            "method": "bm25",
+            "method_label": "BM25",
+            "ndcg_at_5": 0.9025227668187439,
+            "precision_at_5": 0.44000000000000006,
+            "mrr": 0.975,
+            "resume_count": 20
+        },
+        {
+            "method": "structured",
+            "method_label": "Structured",
+            "ndcg_at_5": 0.8410260591552519,
+            "precision_at_5": 0.4600000000000001,
+            "mrr": 0.8625,
+            "resume_count": 20
+        },
+        {
+            "method": "hybrid",
+            "method_label": "Hybrid",
+            "ndcg_at_5": 0.9281385116416396,
+            "precision_at_5": 0.49000000000000005,
+            "mrr": 0.9666666666666668,
+            "resume_count": 20
+        },
+        {
+            "method": "cross_encoder",
+            "method_label": "Hybrid + Cross-Encoder",
+            "ndcg_at_5": 0.7761688494549204,
+            "precision_at_5": 0.4200000000000001,
+            "mrr": 0.8154761904761905,
+            "resume_count": 20
+        }
+    ]
+}

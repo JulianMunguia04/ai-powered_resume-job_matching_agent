@@ -1,0 +1,36 @@
+dataset_id,type,title_or_name,database_id
+resume_001,resume,Priya Raghunathan,a3fbbdf9-a063-4def-a877-ef8d6e327aa7
+resume_002,resume,Daniel Okafor,1af136bb-653b-466d-b732-ad674644e61d
+resume_003,resume,Mei-Ling Chen,4580e0a8-0cc2-486e-b801-676acbc327ea
+resume_004,resume,Tomasz Wojcik,2265d3a6-cd32-45bc-90fb-5cbdd1adbcab
+resume_005,resume,Aisha Bello,a90b91e2-f215-408a-9e0b-ba39b27fc5d2
+resume_006,resume,Connor MacAllister,91ff23b5-0ba7-4fec-9507-0e30e0d5476d
+resume_007,resume,Sofía Herrera,17e8bb40-daa4-4834-b5fe-2cca14cbc34b
+resume_008,resume,Yuki Tanaka,a80bbcb7-7672-4b6d-b9bc-8f2f67f5e581
+resume_009,resume,Marcus Lindqvist,f4e93eb3-abb4-4279-8fe9-c36196684c1e
+resume_010,resume,Ngozi Adeyemi,161165f2-b7e8-4815-8058-592501882083
+resume_011,resume,Ravi Krishnan,c68877b6-0a08-4266-a7c1-12a7b6629b43
+resume_012,resume,Hannah Vogel,75ce7844-b271-43ef-92df-d8f58ab3901c
+resume_013,resume,Liam O'Sullivan,4d95470d-039b-44c6-a683-b6ecf344e7b8
+resume_014,resume,Farah Haddad,0f6806e1-8a2f-4164-85cf-b97fae1d5bed
+resume_015,resume,Diego Ramos,339532eb-be0a-4827-9778-e8d766254319
+resume_016,resume,Emily Whitfield,7926c5a3-c95c-4f99-a136-a8bc7399dd84
+resume_017,resume,Kwame Mensah,ee74b173-2c15-4f26-a762-db8cc315f08d
+resume_018,resume,Ines Moreau,cb3d076f-7b24-4815-96f3-d3bd0d171522
+resume_019,resume,Viktor Petrov,36511f57-dcd1-4e5c-bc20-1173d44c4bbd
+resume_020,resume,Chloe Nakamura,bab66a5f-1395-4d53-8a83-f89a2c35a0f0
+job_001,job,Junior Backend Developer,6d707270-987f-4edd-8302-ae2f7a63949e
+job_002,job,Software Engineer - Backend,536d8feb-c321-45fc-a772-f9c80c96cdc3
+job_003,job,API / Platform Engineer,29339dca-fc31-4db1-8410-c85a3d65e63b
+job_004,job,Junior Frontend Developer,95e68854-574e-49c2-9e5a-b90ca888a893
+job_005,job,Full-Stack Software Developer,05dd2bf2-1456-453e-88cb-86818ac04949
+job_006,job,React / TypeScript Developer,d2a36db2-0f1d-47dd-b578-1c8f65c8828f
+job_007,job,Junior Data Scientist,77a3e78c-bf7c-4896-b731-e67e7f2d03fd
+job_008,job,Machine Learning Engineer,5c7e38a5-ea65-4fca-8d3a-b1e878718aa8
+job_009,job,AI / NLP Developer,747869c2-416c-4fab-bd64-27a1059aa912
+job_010,job,Junior Security Analyst,144e1460-de77-4005-8cbc-3a166755628a
+job_011,job,Application Security Engineer,aba3c60d-95b3-43ce-9a68-11a93e124859
+job_012,job,Security Operations Analyst,092972a3-b69b-4c09-8836-8415acd17885
+job_013,job,Junior DevOps Engineer,b3edd284-19db-41fd-9305-9387c9c8ccbd
+job_014,job,Systems Engineer,612f22fa-f3a3-4c1a-987e-ff867d972086
+job_015,job,Infrastructure / Platform Engineer,8060a847-ea35-4c59-a847-9b46801b9862

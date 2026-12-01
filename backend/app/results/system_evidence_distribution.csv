@@ -1,0 +1,111 @@
+﻿system_evidence,count
+"['Backend engineer with three years of experience building and maintaining Python web services', 'Python, Django, Django REST Framework, PostgreSQL, Redis, Celery, Docker, pytest, Git,', '**Order Sync Service** — Python, Celery, Redis, PostgreSQL']",1
+"['**Ops Dashboard** — Django, Chart.js']",1
+"['Python, Django, Django REST Framework, PostgreSQL, Redis, Celery, Docker, pytest, Git,', '- Own the payments reconciliation API (Django REST Framework, PostgreSQL), serving ~4M requests/day.', '- Built customer-facing REST endpoints in Django for a B2B ordering portal (12k monthly users).', '**Ops Dashboard** — Django, Chart.js']",1
+"['Python, Django, Django REST Framework, PostgreSQL, Redis, Celery, Docker, pytest, Git,', '- Own the payments reconciliation API (Django REST Framework, PostgreSQL), serving ~4M requests/day.', '- Designed the PostgreSQL schema for multi-tenant order history; wrote migrations with zero downtime.', '**Order Sync Service** — Python, Celery, Redis, PostgreSQL']",1
+"['Python, Django, Django REST Framework, PostgreSQL, Redis, Celery, Docker, pytest, Git,', '- Cut p95 latency on the ledger query endpoint from 840 ms to 210 ms by adding Redis caching and', '**Order Sync Service** — Python, Celery, Redis, PostgreSQL']",1
+"['Python, Django, Django REST Framework, PostgreSQL, Redis, Celery, Docker, pytest, Git,']",2
+"['AWS (EC2, S3), Kubernetes, Apache Kafka']",1
+"['AWS (EC2, S3), Kubernetes, Apache Kafka', 'AWS Certified Cloud Practitioner (2024)']",1
+"['Junior developer with one year of professional Java experience, primarily on internal', 'Java, Spring Boot, Hibernate, MySQL, JUnit, Mockito, Git, Maven, REST, React, AWS, Docker', '**Inventory Tracker (coursework)** — Java, Spring Boot, MySQL', '**Weather CLI** — Java', 'Oracle Certified Associate, Java SE 8 Programmer (2023)']",1
+"['Java, Spring Boot, Hibernate, MySQL, JUnit, Mockito, Git, Maven, REST, React, AWS, Docker']",4
+"['- Scripted routine database reports in SQL, saving the ops team ~4 hours per week.']",1
+"['Java, Spring Boot, Hibernate, MySQL, JUnit, Mockito, Git, Maven, REST, React, AWS, Docker', '**Inventory Tracker (coursework)** — Java, Spring Boot, MySQL']",1
+['CRUD application with role-based access control and a small REST API.'],1
+"['Python, PyTorch, scikit-learn, pandas, NumPy, SQL, Jupyter, Hugging Face Transformers,', '**Thesis: Domain Adaptation for Sparse Retrieval** — Python, PyTorch, Hugging Face', '**Small Flask Service** — Python, Flask, SQLite']",1
+"['**Small Flask Service** — Python, Flask, SQLite']",1
+"['Python, PyTorch, scikit-learn, pandas, NumPy, SQL, Jupyter, Hugging Face Transformers,', '**Coursework: Customer Churn Prediction** — scikit-learn, pandas, SQL']",2
+"['matplotlib, Git, Docker, AWS, Apache Spark']",3
+"['Machine Learning / Software · mei-ling.chen@example.com · Fictional City, FC · github.com/example-mlchen']",1
+"['Python, PyTorch, scikit-learn, pandas, NumPy, SQL, Jupyter, Hugging Face Transformers,', '**Thesis: Domain Adaptation for Sparse Retrieval** — Python, PyTorch, Hugging Face']",1
+"['Recent MSc graduate in Computer Science with a research focus on applied NLP.', '**Research Assistant — Ridgeway University NLP Lab** · Sep 2024 – Jun 2025']",1
+"['JavaScript (ES6+), TypeScript, React, Redux Toolkit, HTML5, CSS3/Sass, Jest, React Testing', 'Library, Webpack, Vite, Git, Figma, Node.js, GraphQL, Next.js', '- Built marketing microsites from Figma handoffs in HTML/CSS/JS for six client launches.', '**Bundle Budget Bot** — Node.js (script), Webpack stats']",1
+"['JavaScript (ES6+), TypeScript, React, Redux Toolkit, HTML5, CSS3/Sass, Jest, React Testing', '- Rebuilt the product listing page in React + TypeScript, cutting Largest Contentful Paint', '**Recipe Box** — React, TypeScript, Vite']",1
+"['Frontend developer with two years of experience building React applications for consumer', 'JavaScript (ES6+), TypeScript, React, Redux Toolkit, HTML5, CSS3/Sass, Jest, React Testing', '- Rebuilt the product listing page in React + TypeScript, cutting Largest Contentful Paint', '- Introduced React Testing Library; suite now covers 140 components and runs in CI in ~3 minutes.', '**Recipe Box** — React, TypeScript, Vite']",1
+"['Library, Webpack, Vite, Git, Figma, Node.js, GraphQL, Next.js']",2
+"['Library, Webpack, Vite, Git, Figma, Node.js, GraphQL, Next.js', '**Bundle Budget Bot** — Node.js (script), Webpack stats']",1
+"['Docker, Jest, Playwright, AWS (S3, Lambda), CI/CD, Python, Kubernetes, Terraform']",2
+"['Full-stack developer with four years of experience across TypeScript, React and Node.js.', 'TypeScript, JavaScript, React, Node.js, Express, GraphQL (Apollo), PostgreSQL, REST,', '**Event ticketing side project** — Node.js, PostgreSQL, Docker']",2
+"['Full-stack developer with four years of experience across TypeScript, React and Node.js.', 'TypeScript, JavaScript, React, Node.js, Express, GraphQL (Apollo), PostgreSQL, REST,', '- Shipped a multi-tenant reporting module (TypeScript, React, Node, PostgreSQL) used by 200+', '**Open-source form library** — TypeScript, React']",1
+"['Full-stack developer with four years of experience across TypeScript, React and Node.js.', 'TypeScript, JavaScript, React, Node.js, Express, GraphQL (Apollo), PostgreSQL, REST,', '- Led the rebuild of the subscription management flow (React + Node/Express + PostgreSQL),', '- Shipped a multi-tenant reporting module (TypeScript, React, Node, PostgreSQL) used by 200+', '**Open-source form library** — TypeScript, React']",1
+"['TypeScript, JavaScript, React, Node.js, Express, GraphQL (Apollo), PostgreSQL, REST,', '- Led the rebuild of the subscription management flow (React + Node/Express + PostgreSQL),']",1
+"['TypeScript, JavaScript, React, Node.js, Express, GraphQL (Apollo), PostgreSQL, REST,', '- Led the rebuild of the subscription management flow (React + Node/Express + PostgreSQL),', '- Shipped a multi-tenant reporting module (TypeScript, React, Node, PostgreSQL) used by 200+', '**Event ticketing side project** — Node.js, PostgreSQL, Docker']",1
+"['Docker, Jest, Playwright, AWS (S3, Lambda), CI/CD, Python, Kubernetes, Terraform', '**Event ticketing side project** — Node.js, PostgreSQL, Docker']",1
+"['Docker, Jest, Playwright, AWS (S3, Lambda), CI/CD, Python, Kubernetes, Terraform', '- Containerised the application and set up a GitHub Actions deploy pipeline to AWS ECS.', 'AWS Certified Developer – Associate (2023)']",1
+"['JavaScript, React, HTML5, CSS3, Node.js, Express, Git, Python, MATLAB, TypeScript, Docker, SQL', '**CAD Parameter Calculator** — Python, Tkinter']",1
+"['development bootcamp in 2024 and have been building JavaScript projects since.', 'JavaScript, React, HTML5, CSS3, Node.js, Express, Git, Python, MATLAB, TypeScript, Docker, SQL', '**Trail Conditions Tracker** — React, JavaScript, Express', '**Portfolio Site** — HTML, CSS, JavaScript']",1
+"['JavaScript, React, HTML5, CSS3, Node.js, Express, Git, Python, MATLAB, TypeScript, Docker, SQL']",5
+"['JavaScript, React, HTML5, CSS3, Node.js, Express, Git, Python, MATLAB, TypeScript, Docker, SQL', '- Built a team project: React front end, Express API, JSON file storage.', '**Trail Conditions Tracker** — React, JavaScript, Express', '~500 lines of React.']",1
+"['JavaScript, React, HTML5, CSS3, Node.js, Express, Git, Python, MATLAB, TypeScript, Docker, SQL', '- Built a team project: React front end, Express API, JSON file storage.', '**Trail Conditions Tracker** — React, JavaScript, Express']",1
+"['Python, pandas, scikit-learn, SQL (PostgreSQL, BigQuery), R, statistics and experimental', '- Automated a manual reporting workflow in Python and SQL, saving ~25 analyst hours per month.', '**Churn study (internal)** — Python, scikit-learn, SQL']",1
+"['Python, pandas, scikit-learn, SQL (PostgreSQL, BigQuery), R, statistics and experimental', '- Automated a manual reporting workflow in Python and SQL, saving ~25 analyst hours per month.', '**Churn study (internal)** — Python, scikit-learn, SQL', '**Pricing elasticity notebook** — R, SQL']",1
+"['Python, pandas, scikit-learn, SQL (PostgreSQL, BigQuery), R, statistics and experimental']",1
+"['design, Tableau, Airflow, PyTorch, Apache Spark, Docker, AWS']",3
+"['Python, pandas, scikit-learn, SQL (PostgreSQL, BigQuery), R, statistics and experimental', '**Churn study (internal)** — Python, scikit-learn, SQL']",1
+"['Python, PyTorch, Hugging Face Transformers, spaCy, scikit-learn, NLP pipelines, Docker,', '**Multilingual retrieval experiment** — Python, PyTorch, Hugging Face', '**Tokenizer playground** — Python']",1
+"['AWS SageMaker, SQL, Git, Kubernetes, Go, TensorFlow']",4
+"['Python, PyTorch, Hugging Face Transformers, spaCy, scikit-learn, NLP pipelines, Docker,', '- Packaged the service as a Docker image with a SageMaker endpoint; added drift monitoring and']",1
+"['AWS SageMaker, SQL, Git, Kubernetes, Go, TensorFlow', 'AWS Certified Machine Learning – Specialty (2024)']",1
+"['Machine Learning Engineer (NLP) · yuki.tanaka@example.com · Fictional City, FC · github.com/example-ytanaka', '**Machine Learning Engineer — Fieldstone Analytics** · May 2023 – Present', 'AWS Certified Machine Learning – Specialty (2024)']",1
+"['Python, PyTorch, Hugging Face Transformers, spaCy, scikit-learn, NLP pipelines, Docker,', '**Multilingual retrieval experiment** — Python, PyTorch, Hugging Face']",1
+"['Python, PyTorch, Hugging Face Transformers, spaCy, scikit-learn, NLP pipelines, Docker,']",1
+"['Machine Learning Engineer (NLP) · yuki.tanaka@example.com · Fictional City, FC · github.com/example-ytanaka', 'ML engineer with three years of applied NLP experience, focused on document understanding', 'Python, PyTorch, Hugging Face Transformers, spaCy, scikit-learn, NLP pipelines, Docker,', '**NLP Engineer — Mallow & Finch** · Sep 2022 – Apr 2023']",1
+"['network analysis, Linux, Python scripting, Wireshark, EDR tooling, Kubernetes security,', '**ATT&CK coverage map** — Python, MITRE ATT&CK']",1
+"['**Home lab** — Linux, Docker, Suricata']",1
+"['network analysis, Linux, Python scripting, Wireshark, EDR tooling, Kubernetes security,']",2
+"['AWS security, Terraform']",1
+"['network analysis, Linux, Python scripting, Wireshark, EDR tooling, Kubernetes security,', '**Home lab** — Linux, Docker, Suricata']",1
+"['BSc Cybersecurity — Northgate University, 2022']",1
+"['Secure code review (Java, Python), OWASP Top 10, SAST (Semgrep, SonarQube), DAST (Burp Suite),', '- Reviewed Python and Java changes for authentication and input-validation issues.', '**Authz test harness** — Python, pytest']",1
+"['Secure code review (Java, Python), OWASP Top 10, SAST (Semgrep, SonarQube), DAST (Burp Suite),', '- Reviewed Python and Java changes for authentication and input-validation issues.', '**Secure defaults library** — Java']",1
+"['Kubernetes, Go, AWS IAM']",2
+"['threat modelling (STRIDE), CI/CD security integration, Linux, cryptography fundamentals,']",1
+['Reusable test suite for detecting broken object-level authorization in REST APIs.'],1
+"['Secure code review (Java, Python), OWASP Top 10, SAST (Semgrep, SonarQube), DAST (Burp Suite),', '- Built the DAST pipeline for the account and payment services using Burp Suite and custom scripts.']",1
+"['AWS (EC2, ECS, RDS, IAM), Terraform, Kubernetes (EKS), Docker, Linux, Bash, Python scripting,', '**Cost dashboard** — Python, Grafana']",1
+"['AWS (EC2, ECS, RDS, IAM), Terraform, Kubernetes (EKS), Docker, Linux, Bash, Python scripting,']",2
+"['AWS (EC2, ECS, RDS, IAM), Terraform, Kubernetes (EKS), Docker, Linux, Bash, Python scripting,', 'Certified Kubernetes Administrator (2024)']",1
+"['for containerised workloads on AWS.', 'AWS (EC2, ECS, RDS, IAM), Terraform, Kubernetes (EKS), Docker, Linux, Bash, Python scripting,', '- Supported AWS infrastructure for internal teams; automated routine backup checks in Bash.', '**Terraform module library** — Terraform, AWS', 'Script pulling AWS cost data into Grafana to surface per-team spend.', 'AWS Certified Solutions Architect – Associate (2023)']",1
+"['GitHub Actions, Jenkins, Prometheus, Grafana, Git, Go, Azure, Ansible']",1
+"['Kubernetes, Terraform, AWS, Python']",3
+"['Systems administrator with eight years of experience running mixed Linux and Windows', 'Linux (RHEL, Ubuntu), Windows Server, Active Directory, VMware vSphere, Bash, PowerShell,', '- Introduced Ansible for patch management across 90 Linux hosts, cutting manual effort by']",1
+"['Linux, Python, Git, Bash, Wireshark, Windows 10/11 support, Docker, Kubernetes, Terraform,', '**Final-year project: network intrusion detection study** — Python, Wireshark', 'Analysed a public PCAP dataset with Wireshark filters and wrote a short Python script to']",2
+['Followed a tutorial to containerise a small Flask app; documented the steps.'],1
+"['Linux, Python, Git, Bash, Wireshark, Windows 10/11 support, Docker, Kubernetes, Terraform,', '**Course exercise: containerised to-do app** — Docker']",1
+"['Linux, Python, Git, Bash, Wireshark, Windows 10/11 support, Docker, Kubernetes, Terraform,']",3
+"['AWS (EC2, S3, IAM), Go, SIEM, Jenkins, Prometheus', 'AWS Cloud Practitioner Essentials (course completion, 2024)']",1
+"['HTML5, CSS3, JavaScript (ES6+), Vue.js, Nuxt, Sass, Figma, Git, accessibility (WCAG basics),', 'React, TypeScript, Node.js, Jest', '- Delivered four small business sites in HTML/CSS/JS, including one with a Vue-powered menu editor.', '**Portfolio** — HTML, CSS, JavaScript']",1
+"['React, TypeScript, Node.js, Jest']",3
+"['HTML5, CSS3, JavaScript (ES6+), Vue.js, Nuxt, Sass, Figma, Git, accessibility (WCAG basics),']",2
+"['Backend developer with six years of experience in Java enterprise systems, mostly in', 'Java, Spring, Hibernate, JPA, Oracle Database, PostgreSQL, SOAP, REST, Maven, JUnit, JBoss,', '- Maintain the core payments batch system (Java, Spring, Oracle) processing ~1.2M transactions', '**Batch reconciliation tool** — Java, Spring Batch', '**API migration toolkit** — Java, Maven', 'Oracle Certified Professional, Java SE 11 Developer (2020)']",1
+"['Java, Spring, Hibernate, JPA, Oracle Database, PostgreSQL, SOAP, REST, Maven, JUnit, JBoss,']",1
+"['Linux, Docker, AWS, Kubernetes, Apache Kafka']",4
+"['SQL (PostgreSQL, SQL Server), Excel, Tableau, Power BI, Python (pandas, basic matplotlib),', '**Sales forecasting experiment** — Python, pandas']",1
+"['SQL (PostgreSQL, SQL Server), Excel, Tableau, Power BI, Python (pandas, basic matplotlib),', '- Own the weekly commercial performance pack used by the leadership team; automated it in SQL', '- Wrote SQL queries and maintained the reporting data model.', '**Data quality checks** — dbt, SQL']",1
+"['SQL (PostgreSQL, SQL Server), Excel, Tableau, Power BI, Python (pandas, basic matplotlib),']",1
+"['statistics, stakeholder reporting, dbt, scikit-learn, PyTorch, Airflow, AWS']",3
+"['Python, PyTorch, TensorFlow, scikit-learn, MLflow, Docker, Kubernetes, AWS (SageMaker, S3),', '- Built a load-forecasting pipeline (Airflow, Python, PyTorch) serving hourly predictions for', '**Feature store prototype** — Python, PostgreSQL', '**Retrieval benchmark** — Python, PyTorch']",1
+"['SQL, feature engineering, model serving, Airflow, Go, Apache Spark, Terraform']",1
+"['**Feature store prototype** — Python, PostgreSQL']",1
+"['Python, PyTorch, TensorFlow, scikit-learn, MLflow, Docker, Kubernetes, AWS (SageMaker, S3),']",3
+"['Python, PyTorch, TensorFlow, scikit-learn, MLflow, Docker, Kubernetes, AWS (SageMaker, S3),', '- Packaged and deployed four models behind a FastAPI service on Kubernetes; added latency and']",1
+"['Python, PyTorch, TensorFlow, scikit-learn, MLflow, Docker, Kubernetes, AWS (SageMaker, S3),', 'AWS Certified Machine Learning – Specialty (2024)']",1
+"['Machine Learning Engineer · kwame.mensah@example.com · Fictional City, FC', '**Machine Learning Engineer — Verdant Grid (energy analytics)** · Aug 2023 – Present', 'AWS Certified Machine Learning – Specialty (2024)']",1
+"['Python, PyTorch, TensorFlow, scikit-learn, MLflow, Docker, Kubernetes, AWS (SageMaker, S3),', '- Built a load-forecasting pipeline (Airflow, Python, PyTorch) serving hourly predictions for', '**Retrieval benchmark** — Python, PyTorch']",1
+"['Full-stack developer with two years of experience in small teams, mostly Python on the back', 'Python, Flask, PHP, MySQL, PostgreSQL, JavaScript, jQuery, React, HTML5, CSS3, REST APIs, Git,', '**Inventory API** — Python, Flask, PostgreSQL']",1
+"['end and vanilla JavaScript or React on the front end.', 'Python, Flask, PHP, MySQL, PostgreSQL, JavaScript, jQuery, React, HTML5, CSS3, REST APIs, Git,']",1
+"['TypeScript, Docker, Kubernetes, AWS']",4
+"['Python, Flask, PHP, MySQL, PostgreSQL, JavaScript, jQuery, React, HTML5, CSS3, REST APIs, Git,', '- Delivered six WordPress and PHP client sites, including custom plugins and theme work.']",1
+"['end and vanilla JavaScript or React on the front end.', 'Python, Flask, PHP, MySQL, PostgreSQL, JavaScript, jQuery, React, HTML5, CSS3, REST APIs, Git,', '- Built a client-facing reporting portal (Flask + MySQL + React) used by 40 accounts.', '- Replaced a jQuery admin panel with React components, cutting page load from 3.2s to 1.1s.', '**Recipe sharing app** — React, Flask']",1
+"['Python, Flask, PHP, MySQL, PostgreSQL, JavaScript, jQuery, React, HTML5, CSS3, REST APIs, Git,', '- Built a client-facing reporting portal (Flask + MySQL + React) used by 40 accounts.', '**Inventory API** — Python, Flask, PostgreSQL', '**Recipe sharing app** — React, Flask']",1
+"['Python, Flask, PHP, MySQL, PostgreSQL, JavaScript, jQuery, React, HTML5, CSS3, REST APIs, Git,', '**Inventory API** — Python, Flask, PostgreSQL']",1
+"['Python, Flask, PHP, MySQL, PostgreSQL, JavaScript, jQuery, React, HTML5, CSS3, REST APIs, Git,', '- Built a client-facing reporting portal (Flask + MySQL + React) used by 40 accounts.']",1
+"['Python, Flask, PHP, MySQL, PostgreSQL, JavaScript, jQuery, React, HTML5, CSS3, REST APIs, Git,']",1
+"['Python, Flask, PHP, MySQL, PostgreSQL, JavaScript, jQuery, React, HTML5, CSS3, REST APIs, Git,', 'REST API with token auth and pagination; documented with OpenAPI.']",1
+"['CI/CD (GitLab CI, GitHub Actions), Bash, service mesh (Istio), Python, Java, Ansible']",2
+"['Go, Kubernetes, Helm, Docker, Terraform, AWS, GCP, Linux, Prometheus, Grafana, OpenTelemetry,']",3
+"['Platform engineer with five years of experience designing and operating Kubernetes-based', 'Go, Kubernetes, Helm, Docker, Terraform, AWS, GCP, Linux, Prometheus, Grafana, OpenTelemetry,', '- Migrated 20 services from VMs to Kubernetes; authored Helm charts and CI pipelines.', '**Cluster upgrade toolkit** — Go, Kubernetes', 'Certified Kubernetes Administrator (2022)']",1
+"['JavaScript, C#, Unity, C++, HTML5, CSS3, Git, Python, React, SQL, AWS, Node.js']",6
+"['JavaScript, C#, Unity, C++, HTML5, CSS3, Git, Python, React, SQL, AWS, Node.js', '**Portfolio site** — HTML, CSS, JavaScript']",1
+"['JavaScript, C#, Unity, C++, HTML5, CSS3, Git, Python, React, SQL, AWS, Node.js', '**Game jam entry** — C++, basic graphics library']",1
+"['JavaScript, C#, Unity, C++, HTML5, CSS3, Git, Python, React, SQL, AWS, Node.js', '- Built a 2D puzzle game in Unity (C#) shipped to a small online storefront; ~1,200 downloads.', '**Puzzle game Lumen** — Unity, C#']",1

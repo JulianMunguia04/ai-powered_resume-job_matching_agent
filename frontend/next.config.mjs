@@ -8,6 +8,7 @@ loadEnvConfig(path.resolve(process.cwd(), ".."));
 const nextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  devIndicators: false,
   turbopack: {
     rules: {
       "*.css": {

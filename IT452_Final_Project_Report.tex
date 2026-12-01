@@ -1,0 +1,658 @@
+% ============================================================
+%  MatchPilot.ai — Restyled to match the IT493A DQN/PPO report
+%  Author: Julian Munguia
+%  Concordia University of Edmonton
+% ============================================================
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{authblk}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=blue!60!black,
+    urlcolor=blue!60!black,
+    pdftitle={MatchPilot.ai — AI-Powered Resume and Job Matching Agent},
+    pdfauthor={Julian Munguia},
+}
+
+% SQL listing style
+\definecolor{codebg}{RGB}{248,248,248}
+\definecolor{codegray}{RGB}{110,110,110}
+\definecolor{codegreen}{RGB}{0,128,64}
+\definecolor{codepurple}{RGB}{128,0,128}
+\lstdefinestyle{sqlstyle}{
+    backgroundcolor=\color{codebg},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    captionpos=b,
+    frame=single,
+    rulecolor=\color{codegray!40}
+}
+\lstset{style=sqlstyle}
+
+% Placeholder-figure helper (for figures not yet produced)
+\newcommand{\placeholderfig}[3]{
+    \begin{figure}[H]
+        \centering
+        \fbox{\parbox[c][5cm][c]{0.78\linewidth}{\centering\textbf{[PLACEHOLDER]}\\
+        \vspace{0.3em}\textit{#1}\\
+        \vspace{0.5em}\footnotesize Path: \texttt{\detokenize{#2}}}}
+        \caption{#3}
+    \end{figure}
+}
+
+\title{MatchPilot.ai: An AI-Powered Resume\\ and Job Matching Agent}
+\author{Julian Munguia}
+\affil{Department of Science, BS Information Technology, \\ Concordia University of Edmonton}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+Course: IT452 Project Capstone --- Final Report \\
+Project: MatchPilot.ai \\
+Stack: React, Flask, Sentence-BERT, BM25, pgvector, Docker \\
+Deployment: Containerised (Docker Compose) \\
+\end{center}
+
+\begin{abstract}
+MatchPilot.ai is a containerised AI career-assistance platform that analyses resumes and job descriptions, computes semantic compatibility, and generates explainable, evidence-based recommendations. The system couples classical information retrieval (BM25), dense semantic embeddings (Sentence-BERT), structured requirement and evidence matching, an LLM-powered agent orchestrator, and a hybrid ranking layer. This report documents the design, implementation, and empirical evaluation of MatchPilot.ai against a controlled synthetic dataset of 20 resumes and 15 job postings (300 unique resume--job pairs). Three experiments were conducted: (1) a comparison of five matching strategies using nDCG@5, Precision@5, and Mean Reciprocal Rank; (2) a component-ablation study to quantify each signal's contribution; and (3) an evaluation of skill-extraction coverage and skill-evidence classification reliability. Results show that the hybrid approach achieves the best overall ranking quality (nDCG@5 = 0.9281, Precision@5 = 0.4900), that BM25 makes the largest contribution to ranking quality in the component-ablation study despite having the smallest nominal weight, and that the cross-encoder reranker underperforms the hybrid baseline in the current implementation. The report concludes with limitations, threats to validity, and directions for future work.
+\end{abstract}
+
+% ============================================================
+\section*{1. Introduction}
+% ============================================================
+
+\subsection*{1.1 Problem and Motivation}
+Applying for software-engineering roles is a recurring, time-consuming process that many job seekers---including the author---face repeatedly. Candidates must parse lengthy job descriptions, compare required and preferred qualifications against their own resumes, identify skill gaps, and tailor applications for each posting. Manual comparison is slow, inconsistent, and error-prone. Moreover, keyword-based tools over-reward superficial lexical overlap, while pure language models can produce plausible but unverifiable recommendations.
+
+MatchPilot.ai addresses this problem by providing an \emph{explainable, evidence-based} matching platform that:
+\begin{enumerate}[leftmargin=*]
+    \item parses and analyses resumes and job descriptions,
+    \item computes multiple complementary similarity signals,
+    \item verifies that claimed skills are actually supported by evidence, and
+    \item presents ranked recommendations with explanations, strengths, and gaps.
+\end{enumerate}
+
+The project directly aligns with the IT452 capstone requirement that the deliverable solve an \emph{actual recurring problem} the student faces and be something the author would genuinely use. As a soon-to-graduate BSc Information Technology student actively searching for software-engineering roles, the author is both the designer and a legitimate end-user of the system.
+
+\subsection*{1.2 Objectives}
+The project pursues the following objectives:
+\begin{itemize}[leftmargin=*]
+    \item Design and implement a full-stack AI resume/job matching platform.
+    \item Integrate a controlled, LLM-driven agent workflow that plans tasks, calls tools, and verifies outputs.
+    \item Combine semantic, keyword, and structured-evidence matching into a single hybrid ranking.
+    \item Containerise the system using Docker Compose, with persistent PostgreSQL (pgvector) storage and Redis-based rate limiting.
+    \item Empirically evaluate matching quality, component contribution, and evidence-classification reliability.
+\end{itemize}
+
+\subsection*{1.3 Contributions}
+The principal contributions of this work are:
+\begin{enumerate}[leftmargin=*]
+    \item A working, containerised matching platform that combines three complementary matching signals, a cross-encoder reranking stage, and an LLM explanation layer.
+    \item A quantitative comparison of five matching strategies on a shared 300-pair evaluation dataset using three established IR metrics.
+    \item A component-ablation study that reveals BM25 as the most load-bearing signal despite its small nominal weight, and that identifies a genuine MRR/nDCG trade-off in semantic scoring.
+    \item An empirical analysis of skill-evidence classification reliability, showing strong text-extraction coverage but limited demonstrated-vs-listed discrimination in the current pipeline.
+\end{enumerate}
+
+\subsection*{1.4 Report Structure}
+Section 2 reviews relevant background. Section 3 describes the system architecture. Section 4 details the implementation. Section 5 presents the evaluation methodology. Sections 6--8 report the three experiments. Section 9 discusses threats to validity, and Section 10 concludes with future work.
+
+% ============================================================
+\section*{2. Background and Related Work}
+% ============================================================
+
+\subsection*{2.1 Resume--Job Matching}
+Traditional applicant tracking systems rely on keyword matching and Boolean filters. These systems are fast and interpretable but are known to penalise candidates who describe equivalent skills using different vocabulary. Dense retrieval methods address this limitation by embedding documents into a continuous vector space in which semantically similar content is geometrically close.
+
+\subsection*{2.2 Semantic Similarity with Sentence-BERT}
+Sentence-BERT (SBERT) produces fixed-length sentence and paragraph embeddings using a Siamese transformer architecture~\cite{sbert}. For MatchPilot.ai we use \texttt{sentence-transformers/all-MiniLM-L6-v2}, which produces 384-dimensional embeddings and offers a favourable latency/quality trade-off~\cite{minilm}. Cosine similarity between a resume embedding and a job embedding provides a coarse contextual signal.
+
+\subsection*{2.3 BM25 Keyword Relevance}
+BM25 is a classical probabilistic retrieval function that scores documents relative to a query using term frequency, inverse document frequency, and length normalisation~\cite{bm25}. In the resume-matching context, BM25 is highly effective because technical resumes and job descriptions share many exact-match technical tokens (e.g., \texttt{Python}, \texttt{Kubernetes}, \texttt{React}, \texttt{SQL}).
+
+\subsection*{2.4 Cross-Encoder Reranking}
+A cross-encoder jointly encodes a (resume, job) pair as a single input, allowing token-level cross-attention between the two documents~\cite{crossenc}. Because cross-encoders must be invoked once per pair, they are far more computationally expensive than bi-encoders and are typically used for reranking a small candidate set. Our implementation uses a Hugging Face cross-encoder as a final reranking stage and evaluates whether that reranking improves ranking quality.
+
+\subsection*{2.5 LLM Agents}
+A large language model (LLM) can be used not only as a text generator but also as a \emph{planner and orchestrator} that decides which tools to invoke and how to synthesise results~\cite{openai}. MatchPilot.ai uses a \emph{controlled state-machine} agent rather than a fully autonomous agent, so that every step is auditable and testable, as recommended by the capstone guidance.
+
+% ============================================================
+\section*{3. System Architecture}
+% ============================================================
+
+\subsection*{3.1 Overview}
+MatchPilot.ai follows a layered, containerised architecture with distinct responsibilities for presentation, orchestration, matching services, persistence, and infrastructure.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{architecture.png}
+    \caption{High-level system architecture of MatchPilot.ai.}
+    \label{fig:architecture}
+\end{figure}
+
+\subsection*{3.2 Component Summary}
+\begin{table}[H]
+\centering
+\caption{Technology stack by layer.}
+\label{tab:stack}
+\small
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\textbf{Layer} & \textbf{Technology} \\
+\midrule
+Frontend & React, TypeScript (Dashboard, Resumes, Jobs, Matching views) \\
+Backend & Python, Flask (modular API blueprints) \\
+AI / NLP & Sentence-BERT (\texttt{all-MiniLM-L6-v2}), spaCy, Cross-Encoder, OpenAI API \\
+Search & BM25 via \texttt{rank-bm25}~\cite{rankbm25} \\
+Database & PostgreSQL 15 with \texttt{pgvector}~\cite{pgvector} \\
+Caching / Rate Limiting & Redis (fixed-window counters) \\
+Containerisation & Docker, Docker Compose \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{3.3 Frontend}
+The React/TypeScript frontend is organised around four views: \emph{Dashboard}, \emph{Resumes}, \emph{Jobs}, and \emph{Matching}. Users can upload PDF, DOCX, and TXT files, browse all stored resumes and jobs, open individual detail pages, and view top-5 recommendations for any selected resume or job.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{dashboard.png}
+    \caption{MatchPilot.ai dashboard interface.}
+    \label{fig:dashboard}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{resumes-ui.png}
+    \caption{Resume detail page displaying ranked job matches.}
+    \label{fig:resume-detail}
+\end{figure}
+
+\subsection*{3.4 Backend and Agent Orchestrator}
+The Flask backend exposes REST endpoints grouped into blueprints for resumes, jobs, matches, and health checks. The LLM agent orchestrator implements a controlled workflow:
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Receive} the user's task.
+    \item \textbf{Plan} which tools to invoke.
+    \item \textbf{Call tools} (parser, matcher, database, optional job-search API).
+    \item \textbf{Analyse and compare} using structured data plus semantic/LLM reasoning.
+    \item \textbf{Verify} outputs against source documents.
+    \item \textbf{Present} explainable results to the user.
+\end{enumerate}
+
+\subsection*{3.5 Data Layer}
+The database schema includes \texttt{embeddings}, \texttt{resumes}, \texttt{jobs}, and \texttt{matches} tables. Embeddings are stored as \texttt{VECTOR(384)} with a dimension constraint. The \texttt{matches} table records the LLM explanation, structured JSON analysis, per-signal scores, and document version timestamps so that stale analyses can be detected.
+
+\begin{lstlisting}[language=SQL, caption={Core schema (excerpt).}, label={lst:schema}]
+CREATE EXTENSION IF NOT EXISTS vector;
+
+CREATE TABLE embeddings (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    model VARCHAR(255) NOT NULL,
+    dimensions INTEGER NOT NULL,
+    embedding VECTOR(384) NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    CONSTRAINT valid_embedding_dimensions CHECK (dimensions = 384)
+);
+
+CREATE TABLE resumes (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    embedding_id UUID NOT NULL UNIQUE
+        REFERENCES embeddings(id) ON DELETE RESTRICT,
+    raw_text TEXT NOT NULL,
+    analysis JSONB NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE jobs (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    embedding_id UUID NOT NULL UNIQUE
+        REFERENCES embeddings(id) ON DELETE RESTRICT,
+    title VARCHAR(255) NOT NULL,
+    description TEXT NOT NULL,
+    analysis JSONB NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+\end{lstlisting}
+
+\subsection*{3.6 Infrastructure}
+Docker Compose defines persistent volumes (\texttt{postgres\_data}, \texttt{redis\_data}), enforces service health dependencies (Flask waits for PostgreSQL and Redis; the Next.js frontend waits for Flask), and enables reproducible deployments. Rate limiting is implemented in two layers: a Redis fixed-window counter for the Flask API (60 requests/minute) and a stricter limit for the upload endpoint (5 uploads/minute).
+
+% ============================================================
+\section*{4. Implementation}
+% ============================================================
+
+\subsection*{4.1 Document Processing}
+Resumes and job descriptions are accepted as PDF, DOCX, or TXT. Text is extracted, normalised, and passed to two analysers:
+\begin{itemize}[leftmargin=*]
+    \item \texttt{app/services/resume\_analyzer.py} extracts skills, education, experience, projects, certifications, and section structure.
+    \item \texttt{app/services/job\_analyzer.py} extracts required vs.\ preferred skills, education requirements, years of experience, responsibilities, seniority, and other qualifications.
+\end{itemize}
+Skill extraction uses a curated synonym map (\texttt{app/services/skill\_extraction.py}) that associates each canonical skill name with common surface forms.
+
+\subsection*{4.2 Semantic Matching}
+Each resume and job description is embedded with \texttt{all-MiniLM-L6-v2}~\cite{minilm}. Cosine similarity between the resume embedding and each job embedding is computed as the semantic score.
+
+\subsection*{4.3 BM25 Keyword Matching}
+The resume and each job description are tokenised and scored with \texttt{rank-bm25}~\cite{rankbm25}. BM25 scores are normalised to $[0,1]$ relative to the current job collection so that they can be combined with other signals.
+
+\subsection*{4.4 Structured Requirement Matching}
+\texttt{app/services/requirement\_matching.py} evaluates each extracted job requirement against resume evidence. Each requirement receives one of several statuses:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Demonstrated} --- evidence appears in work experience or project descriptions.
+    \item \textbf{Listed} --- the skill appears only in the skills section.
+    \item \textbf{Missing} --- the skill does not appear anywhere in the resume.
+    \item \textbf{Unclear} --- evidence exists but classification is uncertain.
+\end{itemize}
+The structured score aggregates requirement-level evidence, weighted by requirement importance (required vs.\ preferred).
+
+\subsection*{4.5 Hybrid Scoring}
+The final hybrid score is a weighted sum:
+\begin{equation}
+    \text{Hybrid} = w_{s}\,\text{Semantic} + w_{b}\,\text{BM25} + w_{r}\,\text{Structured}
+\end{equation}
+with default weights $w_s = 0.35$, $w_b = 0.25$, $w_r = 0.40$.
+
+\subsection*{4.6 Cross-Encoder Reranking}
+\texttt{app/services/cross\_encoder.py} loads a pretrained cross-encoder~\cite{crossenc}, evaluates each (resume, job) pair jointly, and returns a relevance score used to rerank the top-$k$ results.
+
+\subsection*{4.7 LLM Explanation Layer}
+The OpenAI API is invoked with a JSON-schema-constrained response format~\cite{openai} so that every explanation has the same structure: match summary, overall assessment, matching skills (with evidence and status), missing skills (with importance), strengths, gaps, and a recommendation.
+
+\subsection*{4.8 Endpoints}
+The principal endpoints are:
+\begin{itemize}[leftmargin=*]
+    \item \texttt{POST /api/resumes} --- upload and analyse a resume.
+    \item \texttt{POST /api/jobs} --- create a job posting.
+    \item \texttt{POST /api/jobs/match-requirements} --- compare resume against a single job's structured requirements.
+    \item \texttt{POST /api/jobs/hybrid-match} --- compare a resume against all jobs and rank them.
+    \item \texttt{POST /api/jobs/compare} --- detailed single-pair comparison.
+    \item \texttt{GET /api/matches/resumes/\{resume\_id\}} --- top jobs for a resume.
+    \item \texttt{GET /api/matches/jobs/\{job\_id\}} --- top applicants for a job.
+\end{itemize}
+
+% ============================================================
+\section*{5. Evaluation Methodology}
+% ============================================================
+
+\subsection*{5.1 Synthetic Dataset}
+Because real candidate data cannot be used without consent, we generated a synthetic evaluation dataset of:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{20 resumes} spanning recent graduates, junior developers, intermediate professionals, career-transition candidates, and candidates with strong project but limited employment experience.
+    \item \textbf{15 job postings} distributed across five families: Backend, Frontend/Full-Stack, Data Science/ML, Cybersecurity, and DevOps/Infrastructure.
+    \item \textbf{300 unique resume--job pairs}, each with an AI-generated initial relevance label (0 = not relevant, 1 = weak, 2 = partial, 3 = strong) and a short explanation.
+\end{itemize}
+The generation prompt explicitly distinguished between \emph{demonstrated} skills, \emph{listed} skills, and \emph{missing} skills so that MatchPilot must infer that distinction from the text rather than from an embedded label. These labels served as the reference relevance judgments for the reported metrics; they should be interpreted as a synthetic evaluation benchmark rather than independently verified measures of real-world hiring suitability.
+
+\subsection*{5.2 Dataset Validation}
+\begin{table}[H]
+\centering
+\caption{Dataset validation checklist.}
+\label{tab:validation}
+\begin{tabular}{lr}
+\toprule
+\textbf{Check} & \textbf{Result} \\
+\midrule
+Total data rows & 300 \\
+Columns per row & 7 \\
+Unique resume--job pairs & 300 \\
+Missing combinations & 0 \\
+Duplicate combinations & 0 \\
+Invalid relevance labels & 0 \\
+Truncated rows & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{5.3 Metrics}
+We report three standard information-retrieval metrics:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{nDCG@5} --- graded ranking quality at cutoff 5, sensitive to the degree of relevance.
+    \item \textbf{Precision@5} --- proportion of the top-5 recommendations that are relevant (labels $\geq 2$).
+    \item \textbf{MRR} --- reciprocal rank of the first relevant job (across the full 15-job ranking).
+\end{itemize}
+
+% ============================================================
+\section*{6. Experiment 1: Matching Performance}
+% ============================================================
+
+\subsection*{6.1 Setup}
+Five matching strategies were compared on the same 300-pair dataset: semantic (SBERT), BM25, structured, hybrid (35/25/40), and hybrid + cross-encoder reranking. Each strategy produced a full ranking of 15 jobs per resume, yielding 1{,}500 scored results.
+
+\subsection*{6.2 Results}
+\begin{table}[H]
+\centering
+\caption{Overall matching performance across five strategies.}
+\label{tab:exp1}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Method} & \textbf{nDCG@5} & \textbf{Precision@5} & \textbf{MRR} \\
+\midrule
+Semantic            & 0.8774 & 0.4600 & 0.8972 \\
+BM25                & 0.9025 & 0.4400 & \textbf{0.9750} \\
+Structured          & 0.8410 & 0.4600 & 0.8625 \\
+Hybrid              & \textbf{0.9281} & \textbf{0.4900} & 0.9667 \\
+Hybrid + Cross-Enc. & 0.7762 & 0.4200 & 0.8155 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{ndcg_5.png}
+    \caption{Experiment 1: nDCG@5 performance across the five matching strategies.}
+    \label{fig:exp1-ndcg}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{precision_5.png}
+    \caption{Experiment 1: Precision@5 performance across the five matching strategies.}
+    \label{fig:exp1-precision}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{mrr.png}
+    \caption{Experiment 1: Mean Reciprocal Rank (MRR) across the five matching strategies.}
+    \label{fig:exp1-mrr}
+\end{figure}
+
+\subsection*{6.3 Discussion}
+The hybrid model achieved the best nDCG@5 (0.9281) and Precision@5 (0.4900), while BM25 achieved the best MRR (0.9750). The hybrid's lead over BM25 on nDCG@5 is approximately 2.8\% and over semantic matching approximately 5.8\%. BM25's exceptional MRR indicates that exact terminology overlap reliably surfaces a relevant job near the top of the ranking. The cross-encoder reranker \emph{degraded} performance on all three metrics relative to plain hybrid, suggesting that in the current implementation the additional reranking stage introduces noise rather than signal.
+
+% ============================================================
+\section*{7. Experiment 2: Component Ablation}
+% ============================================================
+
+\subsection*{7.1 Setup}
+To quantify the marginal contribution of each matching signal, we re-computed the ranking with each signal removed in turn (i.e., re-normalising the remaining weights), and evaluated all four configurations against the same 300-pair dataset.
+
+\subsection*{7.2 Results}
+\begin{table}[H]
+\centering
+\caption{Component ablation results.}
+\label{tab:exp2}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Configuration} & \textbf{nDCG@5} & \textbf{Precision@5} & \textbf{MRR} \\
+\midrule
+Full Hybrid         & \textbf{0.9281} & \textbf{0.4900} & 0.9667 \\
+Without Semantic    & 0.9120 & 0.4700 & \textbf{0.9750} \\
+Without BM25        & 0.8975 & 0.4800 & 0.9250 \\
+Without Structured  & 0.9140 & 0.4600 & 0.9500 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{ablation_grouped_bar.png}
+    \caption{Experiment 2: grouped comparison of matching performance across component ablation configurations.}
+    \label{fig:exp2-ablation-grouped}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Change relative to Full Hybrid (negative = performance decrease).}
+\label{tab:exp2delta}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Removed} & \textbf{$\Delta$ nDCG@5} & \textbf{$\Delta$ Precision@5} & \textbf{$\Delta$ MRR} \\
+\midrule
+Semantic   & $-0.0161$ & $-0.0200$ & $+0.0083$ \\
+BM25       & $\mathbf{-0.0306}$ & $-0.0100$ & $\mathbf{-0.0417}$ \\
+Structured & $-0.0142$ & $\mathbf{-0.0300}$ & $-0.0167$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{ablation_change_bar.png}
+    \caption{Experiment 2: performance changes relative to the full hybrid model following component removal.}
+    \label{fig:exp2-ablation-change}
+\end{figure}
+
+\subsection*{7.3 Discussion}
+The ablation yields three notable findings:
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{BM25 is the most load-bearing signal.} Removing BM25 produces the largest nDCG@5 drop ($-3.30\%$) and the only substantial MRR drop ($-4.31\%$), despite BM25 having the smallest nominal weight (0.25).
+    \item \textbf{Structured matching is the precision filter.} Removing structured matching causes the largest Precision@5 drop ($-6.12\%$), consistent with its role in rejecting structurally mismatched jobs that are nonetheless semantically similar.
+    \item \textbf{Semantic scoring presents a genuine trade-off.} Removing semantic scoring slightly \emph{increases} MRR ($+0.86\%$) while decreasing nDCG@5 ($-1.74\%$) and Precision@5 ($-4.08\%$). This suggests semantic similarity introduces mild ``semantic drift'' at the very top of the ranking but improves recall of conceptually related jobs in the top-5.
+\end{enumerate}
+The full hybrid remains the strongest overall configuration: no single-component removal improves all three metrics. The observed BM25 contribution motivates future experiments with alternative weighting schemes, such as increasing BM25 to 0.35 and reducing semantic scoring to 0.25. These weights are proposed for future evaluation and were not tested in the current study.
+
+% ============================================================
+\section*{8. Experiment 3: Skill-Evidence Classification Reliability}
+% ============================================================
+
+\subsection*{8.1 Objective}
+The third experiment examines whether identified skills are genuinely supported by evidence in the resume text, and specifically whether the system can distinguish:
+\begin{itemize}[leftmargin=*]
+    \item skills demonstrated through work experience or projects,
+    \item skills listed only in the skills section, and
+    \item skills required by a job but missing from the resume.
+\end{itemize}
+
+\subsection*{8.2 Dataset and Procedure}
+The system's structured resume analysis was compared against the original resume text stored in PostgreSQL. The verification dataset contained 158 unique (resume, skill) records across all 20 resumes.
+
+\begin{table}[H]
+\centering
+\caption{Skill-evidence verification results.}
+\label{tab:exp3}
+\begin{tabular}{lr}
+\toprule
+\textbf{Metric} & \textbf{Result} \\
+\midrule
+Total resumes & 20 \\
+Resumes without extracted skills & 0 \\
+Total unique resume--skill records & 158 \\
+Found in original resume text & 157 \\
+Not found in original resume text & 1 \\
+Observed text-match rate & 99.37\% \\
+Records classified as \texttt{found\_unclear} & 157 \\
+Records correctly distinguished as demonstrated vs.\ listed & 0 (in aggregate output) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{skill_evaluation_chart.png}
+    \caption{Experiment 3: skill-evidence classification distribution.}
+    \label{fig:exp3-skill-evaluation}
+\end{figure}
+
+\subsection*{8.3 Representative Evidence Examples}
+\begin{table}[H]
+\centering
+\caption{Illustrative skill-evidence examples from the evaluation set.}
+\label{tab:exp3examples}
+\small
+\begin{tabularx}{\linewidth}{@{}l l X l@{}}
+\toprule
+\textbf{Candidate} & \textbf{Skill} & \textbf{Evidence} & \textbf{Interpretation} \\
+\midrule
+Sof\'ia Herrera & Python & Automated reporting workflow using Python and SQL & Demonstrated \\
+Yuki Tanaka & Docker & Packaged a service as a Docker image during work & Demonstrated \\
+Ngozi Adeyemi & Burp Suite & Built a DAST pipeline using Burp Suite & Demonstrated \\
+Kwame Mensah & Kubernetes & Deployed four models behind FastAPI on Kubernetes & Demonstrated \\
+Ines Moreau & React & Replaced an admin panel with React components & Demonstrated \\
+Liam O'Sullivan & Git & Appears only in the skills section & Listed only \\
+Farah Haddad & TypeScript & Appears only in the skills section & Listed only \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{8.4 Discussion}
+Two conclusions stand out:
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Extraction coverage is strong.} The system extracted skills from every resume, and 157 of 158 records were located in the original resume text, giving an observed text-match rate of 99.37\%.
+    \item \textbf{Evidence classification is a limitation.} Although section information was present in the evidence details, the aggregate classifier returned \texttt{found\_unclear} for 157 records and did not reliably distinguish demonstrated from listed skills. The representative examples indicate that the resume text contains information that could support this distinction, suggesting that the limitation lies in the classification or section-detection pipeline.
+\end{enumerate}
+This experiment therefore supports the matching pipeline's extraction stage while identifying evidence classification as the primary target for improvement.
+
+% ============================================================
+\section*{9. Threats to Validity and Limitations}
+% ============================================================
+
+\subsection*{9.1 Dataset Size and Coverage}
+The dataset comprises 20 resumes and 15 job postings from five technology job families. While sufficient for an initial controlled comparison, it does not represent the broader labour market and should not be extrapolated to non-technology sectors.
+
+\subsection*{9.2 Label Quality}
+Relevance labels were AI-generated initial judgments, not recruiter-verified ground truth. They provide a consistent internal benchmark but may not perfectly reflect human judgments of candidate suitability.
+
+\subsection*{9.3 Metric Interdependence}
+Precision@5 and nDCG@5 both evaluate top-5 quality and are therefore correlated; MRR measures a different aspect (first relevant hit). Agreement between the first two and disagreement with the third is expected and is informative.
+
+\subsection*{9.4 Cross-Encoder Implementation}
+The cross-encoder underperformed the plain hybrid. This should be reported as an empirical finding of the current implementation rather than a general conclusion about cross-encoders.
+
+\subsection*{9.5 Absence of Statistical Testing}
+With 20 resumes, aggregate metric differences of 1--2 percentage points can be driven by individual outliers. No paired significance test is reported, so all claimed differences should be interpreted as descriptive.
+
+% ============================================================
+\section*{10. Conclusion and Future Work}
+% ============================================================
+
+\subsection*{10.1 Summary of Findings}
+MatchPilot.ai demonstrates that a multi-signal hybrid matching architecture can deliver strong top-five ranking quality on a controlled resume--job dataset. The hybrid model achieved the highest nDCG@5 (0.9281) and Precision@5 (0.4900) among five compared strategies. BM25 alone achieved the highest MRR (0.9750). The ablation study showed that each signal contributes a distinct, non-redundant role: BM25 anchors the ranking to exact terminology, structured matching suppresses structurally irrelevant jobs, and semantic matching expands recall of conceptually related jobs at a small cost to top-1 precision. The cross-encoder reranker degraded performance in its current form. The skill-evidence reliability experiment confirmed strong skill-extraction coverage (99.37\% observed text-match rate) but exposed the demonstrated-vs-listed classification stage as the principal limitation.
+
+\subsection*{10.2 Future Work}
+\begin{itemize}[leftmargin=*]
+    \item Re-weight the hybrid scoring to give BM25 a larger share, then measure the effect.
+    \item Improve the demonstrated-vs-listed classifier, using the available section metadata as a stronger prior.
+    \item Explore two-stage ranking: semantic scoring for top-10 recall, BM25 + structured for final top-1 selection.
+    \item Investigate cross-encoder fine-tuning on resume/job pairs to recover its intended benefit.
+    \item Extend the evaluation to real, consented resume/job data and to non-technology domains.
+    \item Add paired significance testing and per-resume variance reporting.
+    \item Complete the LLM agent verification step so that every claim is automatically supported by a document citation.
+\end{itemize}
+
+\subsection*{10.3 Closing Remarks}
+MatchPilot.ai fulfils the IT452 capstone's core expectation: it solves a genuine, recurring problem faced by the author, is implemented end-to-end as a containerised product, and is evaluated with established information-retrieval metrics. Its strongest contribution is not that every component wins; it is that the project demonstrates \emph{which} components win, \emph{where}, and \emph{why}, providing a defensible foundation for future iteration.
+
+% ============================================================
+\begin{thebibliography}{99}
+
+\bibitem{sbert}
+N.~Reimers and I.~Gurevych,
+``Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks,''
+in \emph{Proc. EMNLP-IJCNLP}, 2019.
+[Online]. Available: \url{https://arxiv.org/abs/1908.10084}
+
+\bibitem{minilm}
+W.~Wang, F.~Wei, L.~Dong, H.~Bao, N.~Yang, and M.~Zhou,
+``MiniLM: Deep Self-Attention Distillation for Task-Agnostic Compression of Pre-Trained Transformers,''
+in \emph{Proc. NeurIPS}, 2020.
+[Online]. Available: \url{https://arxiv.org/abs/2002.10957}
+
+\bibitem{bm25}
+S.~Robertson and H.~Zaragoza,
+``The Probabilistic Relevance Framework: BM25 and Beyond,''
+\emph{Foundations and Trends in Information Retrieval}, vol.~3, no.~4, pp.~333--389, 2009.
+[Online]. Available: \url{https://doi.org/10.1561/1500000019}
+
+\bibitem{crossenc}
+R.~Nogueira and K.~Cho,
+``Passage Re-ranking with BERT,''
+\emph{arXiv:1901.04085}, 2019.
+[Online]. Available: \url{https://arxiv.org/abs/1901.04085}
+
+\bibitem{pgvector}
+A.~Kane,
+\emph{pgvector: Open-source vector similarity search for PostgreSQL}.
+[Online]. Available: \url{https://github.com/pgvector/pgvector}
+
+\bibitem{rankbm25}
+D.~Brown,
+\emph{rank-bm25: A Collection of BM25 Algorithms in Python}.
+[Online]. Available: \url{https://github.com/dorianbrown/rank_bm25}
+
+\bibitem{openai}
+OpenAI,
+\emph{Structured Outputs and JSON Schema}.
+[Online]. Available: \url{https://platform.openai.com/docs/guides/structured-outputs}
+
+\end{thebibliography}
+
+% ============================================================
+\appendix
+% ============================================================
+
+\section*{Appendix A. Project Structure}
+\begin{lstlisting}[language=bash, caption={Repository layout (excerpt).}]
+backend/
+  app/
+    routes/
+      api/jobs/routes.py
+      api/resumes/routes.py
+      matches/routes.py
+    services/
+      skill_extraction.py
+      resume_analyzer.py
+      job_analyzer.py
+      requirement_matching.py
+      hybrid_matching.py
+      cross_encoder.py
+frontend/
+  src/
+    pages/Dashboard.tsx  pages/Resumes.tsx
+    pages/Jobs.tsx       pages/Matching.tsx
+evaluation/
+  resumes/      (20 x resume_*.md)
+  jobs/         (15 x job_*.md)
+  relevance_labels.csv  dataset_manifest.csv  dataset_summary.md
+docker-compose.yml
+\end{lstlisting}
+
+\section*{Appendix B. Experimental Result Artifacts}
+\begin{table}[H]
+\centering
+\caption{Visualisation files included in the final report.}
+\label{tab:artifacts}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\textbf{Experiment} & \textbf{Artifacts} \\
+\midrule
+Experiment 1 --- Matching performance &
+\texttt{ndcg\_5.png}, \texttt{precision\_5.png}, \texttt{mrr.png} \\
+
+Experiment 2 --- Ablation &
+\texttt{ablation\_grouped\_bar.png}, \texttt{ablation\_change\_bar.png} \\
+
+Experiment 3 --- Skill-evidence reliability &
+\texttt{skill\_evaluation\_chart.png} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section*{Appendix C. AI-Assisted Development Disclosure}
+AI tools (ChatGPT, Claude) were used in preparing this report and in generating code for the project. All AI-generated text and code were reviewed, revised, tested, and verified by the author, who takes full responsibility for the final content. This disclosure mirrors the author's practice in prior reports and is offered in the interest of full transparency.
+
+\end{document}
