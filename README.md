@@ -1,8 +1,8 @@
 # 🤖 MatchPilot.ai — AI-Powered Resume & Job Matching Agent
 
-A full-stack, cloud-hosted AI recruitment assistant that combines transformer-based semantic matching, hybrid ranking (Sentence-BERT + BM25 + structured requirement matching + Cross-Encoder reranking), LLM-generated explanations, and production-style infrastructure — built with transparency, evidence, and human oversight as first-class concerns.
+A full-stack, AI recruitment assistant that combines transformer-based semantic matching, hybrid ranking (Sentence-BERT + BM25 + structured requirement matching + Cross-Encoder reranking), LLM-generated explanations, and production-style infrastructure — built with transparency, evidence, and human oversight as first-class concerns.
 
-This project implements Sentence-BERT semantic similarity, BM25 keyword relevance, structured requirement-level matching, Cross-Encoder reranking, an OpenAI structured-output explanation layer, Redis-backed caching and rate limiting, PostgreSQL + pgvector persistence, Docker containerization, and AWS (ECS/Fargate) deployment.
+This project implements Sentence-BERT semantic similarity, BM25 keyword relevance, structured requirement-level matching, Cross-Encoder reranking, an OpenAI structured-output explanation layer, Redis-backed caching and rate limiting, PostgreSQL + pgvector persistence, and Docker containerization.
 
 IT452 Project Capstone
 
@@ -21,7 +21,6 @@ IT452 Project Capstone
 ![Redis](https://img.shields.io/badge/Redis-DC382D?logo=redis&logoColor=white&style=for-the-badge)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white&style=for-the-badge)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white&style=for-the-badge)
-![AWS](https://img.shields.io/badge/AWS-232F3E?logo=amazonaws&logoColor=white&style=for-the-badge)
 
 ---
 
@@ -43,7 +42,7 @@ MatchPilot.ai is organized as a Next.js (React + TypeScript) frontend backed by 
 - PostgreSQL + pgvector persists resumes, jobs, embeddings, and match explanations
 - Redis caches embeddings and match results, and enforces fixed-window rate limits
 - Human-review and explainability are preserved throughout: the system assists, it never makes final hiring decisions
-- The application is containerized with Docker and deployed to AWS (ECS/Fargate)
+- The application is containerized with Docker
 
 ---
 
@@ -77,7 +76,6 @@ MatchPilot.ai is organized as a Next.js (React + TypeScript) frontend backed by 
 - Flask backend + Next.js (React + TypeScript) frontend
 - Dynamic Resume and Job detail pages with individual and comparison views
 - Dockerized multi-service environment via Docker Compose with health-check ordering
-- AWS deployment (ECS/Fargate) for reproducible, remote access
 - Mixed-methods evaluation: matching quality, agent reliability, latency, cache hit ratio, usability
 
 ---
@@ -129,39 +127,16 @@ ai-resume-matcher/
 │       └── rate_limiter.py
 │
 ├── frontend/
-│   ├── Dockerfile
-│   ├── package.json
-│   └── src/
-│       ├── components/
-│       ├── pages/
-│       │   ├── Dashboard
-│       │   ├── Resumes
-│       │   ├── Jobs
-│       │   └── Matching
-│       └── api/
-│
-├── deployments/
-│   ├── aws/
-│   │   └── ecs-task-definition.json
-│   └── docker-compose.prod.yaml
-│
-├── tests/
-│   ├── test_matcher.py
-│   ├── test_agent.py
-│   ├── test_verification.py
-│   └── test_rate_limit.py
-│
-├── Readme-Photos/
-│   ├── home-page.png
-│   ├── upload-resume.png
-│   ├── upload-job.png
-│   ├── browse-jobs.png
-│   ├── match-analysis.png
-│   └── match-analysis-2.png
-│
-└── docs/
-    ├── architecture.md
-    └── evaluation.md
+    ├── Dockerfile
+    ├── package.json
+    └── src/
+        ├── components/
+        ├── pages/
+        │   ├── Dashboard
+        │   ├── Resumes
+        │   ├── Jobs
+        │   └── Matching
+        └── api/
 ```
 
 ---
@@ -608,7 +583,6 @@ Results + Explanations + Limitations → Human Review
 - Secure secrets management (environment-based, never hardcoded)
 - PostgreSQL + pgvector for native embedding storage and similarity queries
 - Containerized reproducible environments (Docker + Compose) with health-check ordering and persistent volumes
-- AWS container hosting (ECS/Fargate) for remote accessibility
 - Responsible AI: no bias-free claims, privacy-first data handling
 
 ---
@@ -651,12 +625,11 @@ Target:
 - Responsible AI practices (explainability, privacy, human oversight)
 - Production-style backend, database, and infrastructure engineering
 - Mixed-methods evaluation linking model quality to system behavior
-- End-to-end delivery: design → implementation → security → cloud deployment
 
 ---
 
 ## 🏁 Summary
 
-MatchPilot.ai delivers a deployable, containerized, AWS-hosted AI recruitment assistant that pairs a hybrid matching engine (Sentence-BERT + BM25 + structured requirement matching + Cross-Encoder reranking) with an OpenAI explanation layer — emphasizing transparency, evidence, privacy, verification, and human control at every step.
+MatchPilot.ai delivers a deployable, containerized, AI recruitment assistant that pairs a hybrid matching engine (Sentence-BERT + BM25 + structured requirement matching + Cross-Encoder reranking) with an OpenAI explanation layer — emphasizing transparency, evidence, privacy, verification, and human control at every step.
 
 Built to assist — designed to be questioned.
